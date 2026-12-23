@@ -1,0 +1,41 @@
+{
+ "note": "CP-SAT, 4 workers, 120 s limit; SA = best of 5 swap-annealing runs",
+ "rows": [
+  {
+   "n_cells": 1,
+   "N_sites": 4,
+   "status": "OPTIMAL",
+   "time_s": 0.05266547203063965,
+   "energy": 4,
+   "lower_bound": 4.0,
+   "sa_energy_best_of_5": 4
+  },
+  {
+   "n_cells": 2,
+   "N_sites": 32,
+   "status": "OPTIMAL",
+   "time_s": 1.320662260055542,
+   "energy": 128,
+   "lower_bound": 128.0,
+   "sa_energy_best_of_5": 128
+  },
+  {
+   "n_cells": 3,
+   "N_sites": 108,
+   "status": "FEASIBLE",
+   "time_s": 120.01403760910034,
+   "energy": 432,
+   "lower_bound": 424.0,
+   "sa_energy_best_of_5": 432
+  },
+  {
+   "n_cells": 4,
+   "N_sites": 256,
+   "status": "FEASIBLE",
+   "time_s": 120.0206651687622,
+   "energy": 1024,
+   "lower_bound": 968.0,
+   "sa_energy_best_of_5": 1048
+  }
+ ]
+}

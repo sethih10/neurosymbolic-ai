@@ -1,0 +1,62 @@
+{
+ "note": "binary fcc decoration, 50/50, J1(NN unlike)=2, J2(NNN like)=1; RC2 exact; SA = swap annealing, 200 sweeps",
+ "rows": [
+  {
+   "n_cells": 1,
+   "N_sites": 4,
+   "n_nn": 6,
+   "n_nnn": 0,
+   "rc2": {
+    "time_s": 0.0010716915130615234,
+    "energy": 4,
+    "n_clauses": 28
+   },
+   "sa": {
+    "time_s": 0.000911712646484375,
+    "energy": 4
+   }
+  },
+  {
+   "n_cells": 2,
+   "N_sites": 32,
+   "n_nn": 192,
+   "n_nnn": 48,
+   "rc2": {
+    "time_s": null,
+    "timeout_s": 120
+   },
+   "sa": {
+    "time_s": 0.014257669448852539,
+    "energy": 128
+   }
+  },
+  {
+   "n_cells": 3,
+   "N_sites": 108,
+   "n_nn": 648,
+   "n_nnn": 324,
+   "rc2": {
+    "time_s": null,
+    "timeout_s": 120
+   },
+   "sa": {
+    "time_s": 0.049104928970336914,
+    "energy": 468
+   }
+  },
+  {
+   "n_cells": 4,
+   "N_sites": 256,
+   "n_nn": 1536,
+   "n_nnn": 768,
+   "rc2": {
+    "time_s": null,
+    "timeout_s": 120
+   },
+   "sa": {
+    "time_s": 0.16022253036499023,
+    "energy": 1048
+   }
+  }
+ ]
+}

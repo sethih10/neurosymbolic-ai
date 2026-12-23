@@ -99,15 +99,17 @@ As of 2026-12-23:
 - For DiffCSP (+10.8 points) and DiffCSP++ (+5.0) the gap is small and not significant at n of about 300.
 - It is correlation only. Whether *enforcing* the rules raises S.U.N. is **open**, and is the experiment to run.
 
-**Still running or not written up**:
-- M1: exact MaxSAT time vs cell size (`results/m1/`).
-- Per-idea prior-art check of I1-I6, to `refs/prior_art_ideas.json` (identifiers still to verify).
-- `REPORT.md` is not written yet.
+**M1 (measured).** Frustrated fcc decoration at fixed composition:
+- CP-SAT proves the optimum at 32 sites in 1.3 s, but not at 108 or 256 sites within 120 s.
+- RC2 fails already at 32 sites.
+- So learned solvers matter only for supercells of about 100 sites or more.
+
+**Per-idea prior art** (`refs/prior_art_ideas.json`, identifiers verified in `refs/prior_art_ideas_verification.json`): all six ideas are "partly done"; none is fully covered.
+
+**`REPORT.md` is written**: short answer, prior art, measurements, ranked directions A-E, the case against, the proposed next step.
 
 ## Next steps
 
-1. (done: M0b and M0c recorded in `notes/PREREG.md`.) Record M1 in LOG.
-2. (M0c follow-up, open) Check the rules-vs-stability link within anion families, and on the DFT subsets in the figshare record.
-3. Read `refs/prior_art_ideas.json` and verify its identifiers with `refs/verify_refs.py`.
-4. Write `REPORT.md`: the answer to the user's two questions, the ranked directions I1-I6 with the strongest case against each, and a 3-month plan. Keep it short; label claims.
-5. Ask the user which direction to pursue. Do not start training runs without asking.
+1. **Waiting for the user**: which direction (`REPORT.md` section 4). The recommendation is A, then A1: repair rule-breaking generated samples with a weighted partial MaxSAT over decorations (fixed lattice, hard composition and charge clauses, soft model and rule clauses), relax with CHGNet, and compare the metastable share. Pre-register in `notes/PREREG.md` before running.
+2. Open checks: the M0c link within anion families and on the DFT subsets; the molecular neurosymbolic search, which was stopped twice by safeguards (another model or session may be needed).
+3. Do not start training runs (direction B) without asking.

@@ -17,3 +17,11 @@
 - M0b: figshare downloads with `experiments/fetch_m0b_data.sh`, plus the relaxed files (ids 65498610, 65498757, 65498661, 65498712, 65498805). A run on DiffCSP++ hung on one composition, so a 20 s per-crystal limit was added (deviation 2); no crystal hit it.
 - M0c: `experiments/m0c_rules_vs_stability.py`.
 - Git: the repository was initialised and pushed to `sethih10/neurosymbolic-ai` over SSH; commits are authored by the user.
+- **M1, exploratory: when does exact MaxSAT get hard for crystal decoration?** (`experiments/m1_maxsat_scaling.py`, `m1b_cpsat.py`, `results/m1/`)
+  - Problem: binary fcc decoration at a fixed 50/50 composition. Nearest-neighbour like pairs cost 2 and second-neighbour unlike pairs cost 1, which makes it frustrated. The composition is a hard cardinality constraint.
+  - RC2 (core-guided MaxSAT, python-sat): 4 sites in 1 ms; **32 sites timed out at 120 s**.
+  - OR-Tools CP-SAT (4 workers): 32 sites optimal in 1.3 s. 108 sites not proven in 120 s (best 432, bound 424). 256 sites: best 1024, bound 968.
+  - Swap annealing (best of 5): matches the optimum at 32 sites and the best known at 108. Worse at 256 sites (1048 vs 1024).
+  - **Reading**:
+    - Exact solving is fine for MP-20-sized cells (at most 20 atoms), if the right solver is used: RC2 is a poor choice for frustrated instances with a cardinality constraint.
+    - *Certified* optimality gets hard at about 100 sites or more (supercells, ordering of disordered structures, cluster-expansion ground states). That is where a learned solver such as SGAT could add value, against strong baselines (CP-SAT, annealing, simulated bifurcation).
