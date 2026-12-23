@@ -42,9 +42,9 @@ def pairs(frac, n):
         d -= np.round(d)
         r = np.sqrt((d ** 2).sum(1))
         for k in np.where(np.abs(r - d_nn) < 1e-6)[0]:
-            nn.append((i, i + 1 + k))
+            nn.append((int(i), int(i + 1 + k)))
         for k in np.where(np.abs(r - d_nnn) < 1e-6)[0]:
-            nnn.append((i, i + 1 + k))
+            nnn.append((int(i), int(i + 1 + k)))
     return nn, nnn
 
 

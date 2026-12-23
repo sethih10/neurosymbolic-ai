@@ -1,0 +1,326 @@
+{
+ "checks": [
+  {
+   "id": "I1",
+   "verdict": "partly done",
+   "closest_works": [
+    {
+     "title": "Autonomous discovery of new structure-plausibility laws for explainable and rapid crystal diagnosis and screening (PRIS)",
+     "first_author": "Zhilong Song",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2609.01209",
+     "what_it_does": "Eight data-derived plausibility laws (repulsion, ionic contact/packing, electrostatic balance, bond-valence conservation, site simplicity). Reports pass rates on experimental structures (82-99%, i.e. the false-alarm complement), detection of 87.9% of damaged structures, applies the laws to raw MatterGen outputs and GNoME, and gives a chemical reason per failure."
+    },
+    {
+     "title": "LeMat-GenBench: A Unified Evaluation Framework for Crystal Generative Models",
+     "first_author": "(known)",
+     "year": 2025,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2512.04562",
+     "what_it_does": "Benchmark of 12 generators with leaderboard; validity checks include charge neutrality (with data-driven fallback) and distances."
+    },
+    {
+     "title": "Chemical filters for ultra-high-throughput materials screening and generation",
+     "first_author": "Kinga O. Mastej",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2607.17910",
+     "what_it_does": "SMACT chemical validity operator with tunable permissive-to-conservative thresholds; benchmarks six generators (ADiT, CDVAE, Chemeleon-DNG, DiffCSP, DiffCSP++, MatterGen) on oxidation-state plausibility."
+    },
+    {
+     "title": "The Limited Predictive Power of the Pauling Rules",
+     "first_author": "(not shown in result)",
+     "year": 2020,
+     "venue": "Angewandte Chemie (per search summary)",
+     "identifier": "PMC7217010",
+     "what_it_does": "First statistical test of Pauling's five rules over thousands of compounds; base rates per rule on real data."
+    }
+   ],
+   "overlap": "Rule sets over crystals, measured base rates on real (experimental) structures, detection on corrupted/generated structures and per-generator validity rates all exist (PRIS, Mastej, LeMat-GenBench, George-type Pauling statistics). Not found: family-conditioned rules with hard/soft weights set from base rates, a clause/WCNF requirement format, Wyckoff/multiplicity rules in the same suite, and a paired per-generator report of 'share breaking >=1 requirement' versus 'false-alarm rate on real crystals of the same family'.",
+   "repositioning": "Do not pitch as the first plausibility benchmark. Pitch as a ROAD-R-style machine-readable requirement layer (WCNF) that unifies PRIS laws, SMACT/OxiGen charge rules and Wyckoff consistency, with family-conditioned hard/soft status calibrated by base rate, so the same file can drive I2 (loss) and I3 (MaxSAT decode). Use PRIS and LeMat-GenBench as baselines and reuse their generator sets."
+  },
+  {
+   "id": "I2",
+   "verdict": "partly done",
+   "closest_works": [
+    {
+     "title": "Chemical filters for ultra-high-throughput materials screening and generation",
+     "first_author": "Kinga O. Mastej",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2607.17910",
+     "what_it_does": "Uses the chemical validity operator as an RL reward to steer a latent diffusion model toward chemically grounded compositions (soft rule signal in training, composition level only)."
+    },
+    {
+     "title": "Finetuning-Free Diffusion Model with Adaptive Constraint Guidance for Inorganic Crystal Structure Generation",
+     "first_author": "Auguste de Lambilly",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2604.13354",
+     "what_it_does": "Adaptive differentiable constraint guidance at sampling time on a pretrained MatterGen-style model; constraints on atomic volume, local coordination environments, near-neighbour motifs. Not logic/t-norm, not training-time."
+    },
+    {
+     "title": "Enhancing Materials Discovery with Valence Constrained Design in Generative Modeling (CrysVCD)",
+     "first_author": "Mouyang Cheng",
+     "year": 2025,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2507.19799",
+     "what_it_does": "Valence-balanced composition model before structure diffusion; rule built into the pipeline, not a loss."
+    },
+    {
+     "title": "Quantum-Aware Generative AI for Materials Discovery (withdrawn)",
+     "first_author": "Mahule Roy",
+     "year": 2025,
+     "venue": "arXiv preprint (withdrawn, no PDF)",
+     "identifier": "arXiv:2512.12288",
+     "what_it_does": "A search summary claimed Pauling rules used as soft loss penalties plus hard rejection; the abstract page does not show this and the paper is withdrawn. Do not cite as evidence."
+    },
+    {
+     "title": "MOD-ECL (T-norm selection for object detection with logical constraints)",
+     "first_author": "Eiter",
+     "year": 2025,
+     "venue": "NeurIPS 2025",
+     "identifier": "(known)",
+     "what_it_does": "Adaptive t-norm selection and loss scheduler; non-materials."
+    }
+   ],
+   "overlap": "Soft chemical-rule signals on crystal generators exist as RL reward (Mastej), sampling-time differentiable guidance (de Lambilly) and pipeline constraints (CrysVCD, OxiGen). No crystal or materials generator with a t-norm/fuzzy-logic clause loss was found, nor any bandit t-norm selection with a 'violation gap to real-data rate' reward.",
+   "repositioning": "Keep the t-norm clause loss on discrete outputs (element/Wyckoff letter) and the calibrated-gap bandit reward as the novel parts; compare against Mastej-style RL reward and de Lambilly-style guidance as baselines, and target local/family-conditioned rules that those works do not cover."
+  },
+  {
+   "id": "I3",
+   "verdict": "partly done",
+   "closest_works": [
+    {
+     "title": "OxiGen: Oxidation-State-Aware Crystal Generation",
+     "first_author": "Dylan John",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2610.08296",
+     "what_it_does": "Exact MAP/inference over a finite-state charge automaton as the output layer of a crystal diffusion model: constrained decoding for one global hard constraint."
+    },
+    {
+     "title": "NextCrystal",
+     "first_author": "(known)",
+     "year": 2026,
+     "venue": "arXiv / Chinese Physics Letters",
+     "identifier": "arXiv:2602.17176",
+     "what_it_does": "Constrained beam search for Wyckoff assignments consistent with multiplicities and stoichiometry; calls exact assignment NP-hard and uses heuristics instead of an exact solver."
+    },
+    {
+     "title": "Neuro-Symbolic Generative Diffusion Models for Physically Grounded, Robust, and Safe Generation (NSD)",
+     "first_author": "Jacob K. Christopher",
+     "year": 2025,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2506.01121",
+     "what_it_does": "Interleaves diffusion steps with symbolic optimization for certifiably constraint-satisfying continuous and discrete samples (molecules, text, trajectories); not crystals."
+    },
+    {
+     "title": "Constrained Discrete Diffusion",
+     "first_author": "Michael Cardei",
+     "year": 2025,
+     "venue": "NeurIPS 2025",
+     "identifier": "arXiv:2503.09790",
+     "what_it_does": "Differentiable projection inside discrete diffusion sampling to enforce logic/sequence constraints; molecules and text."
+    },
+    {
+     "title": "NSGGM",
+     "first_author": "(known)",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2602.16954",
+     "what_it_does": "Neural proposals plus Max-SMT for molecular/graph generation."
+    }
+   ],
+   "overlap": "Exact constrained decoding exists for charge only (OxiGen), heuristic constrained decoding for Wyckoff/composition (NextCrystal), and generic projection/symbolic-optimisation decoding for discrete diffusion (CDD, NSD) and graphs (NSGGM). Not found: a weighted partial MaxSAT repair/decode step for crystals combining generator per-site log-probabilities as soft units with composition, multiplicity, charge and local-rule clauses.",
+   "repositioning": "Frame as 'NSGGM/NSD for crystals': exact MaxSAT decode that subsumes OxiGen's automaton (charge as PB constraint) and NextCrystal's beam search (multiplicities), adds weighted local rules, and reports optimality gaps. Show it as a drop-in post-hoc step on any generator (DiffCSP, MatterGen, CrystalFormer) without retraining."
+  },
+  {
+   "id": "I4",
+   "verdict": "partly done",
+   "closest_works": [
+    {
+     "title": "Advancing Weighted Partial MaxSAT Solving via Differentiable GPU Guidance",
+     "first_author": "Mingju Liu",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2611.15091",
+     "what_it_does": "Hierarchical differentiable loss putting hard clauses before soft; GPU logits guide CDCL solvers; general benchmarks, no GNN, no materials."
+    },
+    {
+     "title": "Constrained Optimization of Higher-Order Cluster-Expansion Hamiltonians for Alloys Using Simulated Bifurcation",
+     "first_author": "Kazuhide Ichikawa",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2609.10310",
+     "what_it_does": "Cubic/quartic CE as PUBO with fixed-composition penalties solved by SQBM+ up to 2048 atoms (Au-Cu); strong non-neural baseline for CE ground states with hard composition."
+    },
+    {
+     "title": "Accelerating Optimal Elemental Configuration Search in Crystal using Ising Machine",
+     "first_author": "Kazuhide Ichikawa",
+     "year": 2023,
+     "venue": "arXiv preprint (Phys. Rev. Research 2024 per search)",
+     "identifier": "arXiv:2305.19625",
+     "what_it_does": "CE as QUBO on Ising machines, >10,000 atoms, with fixed composition ratio."
+    },
+    {
+     "title": "Crystal structure prediction using graph neural combinatorial optimization (GNT-CSP)",
+     "first_author": "Stavros Gerolymatos",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2604.23921",
+     "what_it_does": "Unsupervised GNN for Gusev-style atom allocation with Gumbel-Sinkhorn stoichiometry."
+    },
+    {
+     "title": "Learning to Solve Weighted Maximum Satisfiability with a Co-Training Architecture (SplitGNN)",
+     "first_author": "Kaidi Wan",
+     "year": 2025,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2511.19544",
+     "what_it_does": "GNN for weighted MaxSAT; treats partial MaxSAT only by large hard weights."
+    },
+    {
+     "title": "Application and Performance Assessment of Annealing Methods for Electrostatic-Energy-Based Configuration Search in Mixed Crystals",
+     "first_author": "Tack Saquai",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2605.24557",
+     "what_it_does": "SA and QA on Ewald-energy Ising models for substitutional configurations, benchmarked against exhaustive search."
+    },
+    {
+     "title": "Searching for spin glass ground states through deep reinforcement learning (DIRAC)",
+     "first_author": "Fan",
+     "year": 2023,
+     "venue": "Nature Communications",
+     "identifier": "doi:10.1038/s41467-023-36363-w",
+     "what_it_does": "GNN+RL Ising ground states, trained small and applied large."
+    },
+    {
+     "title": "ArtiSAN: Navigating the complexity of material structures with deep reinforcement learning",
+     "first_author": "(not shown)",
+     "year": 2024,
+     "venue": "ChemRxiv",
+     "identifier": "chemrxiv 665ee82491aefa6ce1c29414",
+     "what_it_does": "Graph RL agent finding low-energy alloy configurations via swaps."
+    }
+   ],
+   "overlap": "Every piece exists separately: neural/differentiable partial-MaxSAT with hard-first loss (Liu 2026), GNN weighted MaxSAT (SplitGNN, VAPSGCN), GNN solver for Gusev allocation (GNT-CSP), Ising machines and simulated bifurcation for composition-constrained CE (Ichikawa 2023/2026, Saquai, Binninger), GNN/RL for Ising and alloy ground states (DIRAC, ArtiSAN, Elsborg). Not found: an SGAT-style t-norm GNN with explicit hard clauses, or a shared MaxSAT benchmark of materials instances (CE, IPCSP, supercell decoration) comparing these families.",
+   "repositioning": "Lead with the benchmark (materials WCNF instances from CE, IPCSP and decoration, with exact optima from RC2/Huang-style bounds) and evaluate SGAT+hard clauses against Liu 2026 loss, SplitGNN, GNT-CSP, SQBM+/Ising-machine and SA. The method novelty is narrow (hard clauses in SGAT), so the benchmark carries the contribution."
+  },
+  {
+   "id": "I5",
+   "verdict": "partly done",
+   "closest_works": [
+    {
+     "title": "Finding and proving the exact ground state of a generalized Ising model by convex optimization and MAX-SAT",
+     "first_author": "Wenxuan Huang",
+     "year": 2016,
+     "venue": "Phys. Rev. B 94, 134424",
+     "identifier": "arXiv:1604.06722",
+     "what_it_does": "MAP (ground state) of a pairwise/cluster site-occupancy model on a lattice encoded as MaxSAT, with convex lower bounds proving optimality; code dkitch/maxsat-ising."
+    },
+    {
+     "title": "Constrained Optimization of Higher-Order Cluster-Expansion Hamiltonians for Alloys Using Simulated Bifurcation",
+     "first_author": "Kazuhide Ichikawa",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2609.10310",
+     "what_it_does": "MAP of CE (a Potts/Ising site model) under hard composition constraints."
+    },
+    {
+     "title": "OxiGen: Oxidation-State-Aware Crystal Generation",
+     "first_author": "Dylan John",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2610.08296",
+     "what_it_does": "Exact MAP over a constrained species assignment (automaton), but no pairwise couplings."
+    },
+    {
+     "title": "JANUS: A Multi-modal Foundation Neural Sampler for Disordered Materials",
+     "first_author": "(not shown)",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2608.19116",
+     "what_it_does": "Neural sampler for joint chemical/structural disorder; alternative to MAP-based sampling."
+    }
+   ],
+   "overlap": "'Pairwise site model -> MAP under composition -> MaxSAT' is already done for cluster expansions on fixed lattices (Huang 2016) and with Ising machines (Ichikawa). Not found: perturb-and-MAP sampling of crystal/alloy decorations, a Markov-logic (weighted rule) view of crystal chemistry, or a Potts model defined on Wyckoff sites of a generator rather than a fixed parent lattice.",
+   "repositioning": "Cite Huang 2016 as the encoding and claim only (a) Wyckoff-site Potts models learned from data (the info-geom model) rather than DFT-fitted CE, (b) perturb-and-MAP sampling with MaxSAT/SGAT as the MAP oracle, and (c) rule weights as Markov-logic parameters. Check perturb-and-MAP against Monte Carlo on CE as the baseline."
+  },
+  {
+   "id": "I6",
+   "verdict": "partly done",
+   "closest_works": [
+    {
+     "title": "Autonomous discovery of new structure-plausibility laws for explainable and rapid crystal diagnosis and screening (PRIS)",
+     "first_author": "Zhilong Song",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2609.01209",
+     "what_it_does": "Agents generate and refute two million candidate laws on inorganic structures and keep eight, scored by satisfaction rates on experimental data: data-driven crystal-chemistry rule discovery."
+    },
+    {
+     "title": "Compiling Chemical Knowledge into Executable Descriptors for Materials Prediction (CRISP)",
+     "first_author": "Jaehwan Choi",
+     "year": 2026,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2608.27587",
+     "what_it_does": "LLM samples chemical rules (without data) and compiles them into descriptors for synthesizability and other targets."
+    },
+    {
+     "title": "Learning simple heuristic rules for classifying materials based on chemical composition",
+     "first_author": "Andrew Ma",
+     "year": 2025,
+     "venue": "arXiv preprint",
+     "identifier": "arXiv:2505.02361",
+     "what_it_does": "Learns simple interpretable per-element rules for metal/non-metal classification."
+    },
+    {
+     "title": "Subgroup discovery on octet binary semiconductors",
+     "first_author": "(not shown)",
+     "year": 2017,
+     "venue": "New J. Phys. 19, 013031",
+     "identifier": "NJP 19 013031 (2017)",
+     "what_it_does": "Rule-like subgroup discovery for rocksalt vs zincblende on 82 binaries."
+    }
+   ],
+   "overlap": "Data-driven discovery of crystal-chemistry rules with support on experimental data exists (PRIS, by LLM agents), as do interpretable rule learners for composition classification (Ma & Soljacic, subgroup discovery). Not found: ILP, LFIT, or association-rule mining over ICSD/MP structures producing family-conditioned clauses with support/confidence, and no paper feeding learned clauses into a generator loss or MaxSAT decode.",
+   "repositioning": "Position as 'ILP/LFIT vs PRIS agents': learn conditioned clauses (family -> forbidden contact) with support and confidence, compare coverage and false-alarm rates against PRIS laws, and close the loop by exporting them as weighted WCNF for I1-I3. The loop, not the rule mining alone, is the contribution."
+  }
+ ],
+ "search_log": [
+  "WebSearch std: benchmark chemical rule violation crystal generative models charge neutrality Pauling rules evaluation -> PRIS, LeMat-GenBench, Mastej, OxiGen, 2512.12288, FamilySpace 2611.25452, George 2020 PMC7217010",
+  "WebSearch std: graph neural network solver weighted partial MaxSAT hard and soft clauses -> SplitGNN 2511.19544, VAPSGCN (ML4SP2026), HyperSAT 2504.11885, Liu AAAI 2023 doi:10.1609/aaai.v37i13.26992",
+  "WebSearch std: machine learning ground state search cluster expansion alloy ordering neural network combinatorial optimization -> NN-CE, 2403.18298, embedded CE; no learned CE ground-state solver",
+  "WebSearch std: fuzzy logic t-norm loss crystal generative model constraints materials -> Marra/Giannini t-norm losses, CrystalGF 2411.08464; nothing crystal-specific",
+  "WebSearch std: Pauling rules soft loss penalty generative model crystal diffusion -> 2604.13354 adaptive constraint guidance, CrysVCD 2507.19799",
+  "WebSearch std: MaxSAT ILP repair projection generated crystal structures site occupancy -> STRUPLOX SAT occupancy check (EPFL), Dis-GEN 2507.18275; no MaxSAT repair of generated crystals",
+  "WebSearch std: Potts model Wyckoff site occupancy MAP inference crystal generation integer programming -> NextCrystal beam search, OxiGen Viterbi, ST2M 2611.02906",
+  "WebSearch std: inductive logic programming inorganic crystal structures rules -> only organic H-bond ILP (KU Leuven); none inorganic",
+  "WebSearch std: quantum annealing / Ising machine alloy configuration ground state CE QUBO -> Ichikawa 2305.19625, 2609.10310, QAOA 2503.09356, QALO",
+  "WebSearch std: GNN learned solver lattice configuration HEA ordering RL -> ArtiSAN, Elsborg 2511.12260",
+  "WebSearch std: data-driven crystal chemistry rules association rule mining -> PRIS, CRISP 2608.27587, subgroup discovery NJP 2017",
+  "WebSearch std: perturb-and-MAP sampling alloy configurations or crystal structures -> none; JANUS 2608.19116",
+  "WebSearch ext: neurosymbolic crystal structure generation logic constraints -> SCIGEN, reviews; none neurosymbolic",
+  "WebSearch std: bandit adaptive selection t-norm constraint relaxation -> MOD-ECL only",
+  "WebSearch std: Markov logic network materials crystal chemistry -> none in materials",
+  "WebSearch std: exact ground state CE MaxSAT 2023-2025 -> Huang 2016 arXiv:1604.06722 only",
+  "WebSearch ext: crystal generative model SAT/ILP constrained decoding Wyckoff composition -> NextCrystal, CrystalAR 2610.27762, WyckoffDiff 2502.06485, Orbitol 2610.30086; no SAT/ILP",
+  "WebSearch ext: differentiable/neural solver partial MaxSAT hard constraints GNN 2025 2026 -> Liu 2611.15091, SGAT, RUN-CSP, torchmSAT 2402.03640, GaloisSAT 2603.28796",
+  "WebSearch ext: mining rules from ICSD/MP anion-anion coordination -> background only",
+  "arXiv API: abstracts for 2512.12288, 2604.13354, 2611.25452, 2609.10310, 2511.19544, 2611.02906, 2305.19625, 2507.19799, 2511.12260, 2608.27587",
+  "arXiv API: abstracts for 2609.01209, 2607.17910, 2610.08296, 2611.15091, 2604.23921, 2606.07927",
+  "WebFetch arxiv.org/abs/2512.12288 -> withdrawn; abstract does not mention Pauling penalties",
+  "WebSearch ext: semantic/logic loss discrete diffusion crystal bond valence -> CDD (NeurIPS 2025), 2604.13354, CrystalReasoner 2605.14344",
+  "WebSearch std: constrained discrete diffusion hard constraints projection -> CDD 2503.09790, NSD 2506.01121, protein 2510.14989",
+  "WebSearch std: quantum annealing CSP ion allocation Couzinie -> 2307.03123, 2408.03556, 2401.02165, 2605.24557, Gusev ipcsp",
+  "arXiv API: abstracts for 2307.03123, 2408.03556, 2605.24557, 2506.01121, 2503.09790, 2401.02165",
+  "WebSearch std: learning ground states spin glasses GNN RL -> DIRAC doi:10.1038/s41467-023-36363-w, Pahng & Brenner 2008.08227",
+  "WebSearch std: LFIT application chemistry materials -> none; Ma & Soljacic 2505.02361",
+  "WebSearch ext: generated crystals bond valence sum Pauling violations MatterGen DiffCSP -> PRIS applied to 500 MatterGen outputs; stress test 2603.05613",
+  "WebSearch std: SAT encoding derivative structure enumeration -> ZDD enumeration 2002.12603, 2107.07683, necklaces 2612.07413; no SAT",
+  "WebSearch std: SMT/MaxSAT materials composition design -> Ermon et al. SMT-Aided Combinatorial Materials Discovery (SAT 2012, doi:10.1007/978-3-642-31612-8_14), NSGGM",
+  "WebFetch IAIFI page -> Ma & Soljacic arXiv:2505.02361"
+ ]
+}

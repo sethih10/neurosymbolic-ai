@@ -95,3 +95,91 @@ Written before the analysis is run. Changes after seeing data go in a "Deviation
 2. *Time limit per crystal.* Some generated compositions (many elements, large counts) make the CDVAE-style charge-balance enumeration run for minutes. One DiffCSP++ crystal ran for more than 10 minutes. I added a 20 s limit per crystal. Crystals that hit it count as "not parsed" and are reported as `n_timeout`. This applies to real and generated sets alike. MP-20 needed no limit (all 45,229 finished in 52 s), so M0 is unaffected.
 3. *Source of generated sets.* The figshare record of Kazeev et al. (10.6084/m9.figshare.29145101.v6). It has raw (unrelaxed) samples from seven models trained on MP-20, each file at most 10 MB. The **reference set is the MP-20 test split from the same record**, run through the same code path, so that format and parsing are identical. Its licence field is empty, so the files are used locally only and not redistributed.
 4. *Agreement check (added).* The figshare files carry their own `smact_validity` flag. Agreement with my R1 is reported.
+
+**M0b outcome** (2026-12-23; `results/m0b/compare.json`, `results/m0b/fig_m0b.png`, `results/m0b/family_matched.json`):
+- **Data**: raw (unrelaxed) samples from 7 models trained on MP-20 (1,000 to 10,000 each), against the MP-20 test split (9,046) from the same record and code path. No crystal hit the time limit.
+- **R1 agreement**: my R1 agrees with the record's own `smact_validity` flag on 91-95% of crystals (95.0% on real test crystals). The two SMACT versions differ, so absolute R1 rates are only comparable within this table, not with published numbers.
+
+Violation rates (generated vs real) and their ratio:
+
+| Model | R1 charge balance | L1-L3 all hold (strict ionic) |
+|---|---|---|
+| DiffCSP | 16.8% vs 9.0% (x1.88) | 10.9% vs 5.7% (x1.91) |
+| DiffCSP++ | 15.1% (x1.68) | 14.6% (x2.56) |
+| MatterGen-MP20 | 16.7% (x1.87) | 13.2% (x2.31) |
+| MiAD | 15.1% (x1.69) | 7.3% (x1.27) |
+| SymmCD | 13.9% (x1.55) | 42.9% (x7.5) |
+| CrystalFormer | 15.0% (x1.68) | 48.5% (x8.5) |
+| WyFormer + DiffCSP++ | 18.6% (x2.08) | 14.2% (x2.51) |
+
+- **Decision rule**: no model has every ratio at or below 1.2, so **every model leaves headroom** for a rule loss or a repair step.
+- **Prediction "local rules broken at least 1.5x as often"**: held for 6 of 7 models on L1-L3. It failed for MiAD (x1.27; L1 x0.82 and L3 x0.90 are below 1).
+- **Prediction "R1 worse by 2-8 points"**: held for 6 of 7 (+4.9 to +7.8 points). It failed for WyFormer + DiffCSP++ (+9.6).
+
+**Exploratory (not pre-registered).**
+- *Same anion family, generated vs real.* The excess violation is **not** caused by a different composition mix. L1-L3 violations among oxides only (real 0.8%, where the rules are near-hard in data):
+  - DiffCSP 3.8%, MatterGen 3.8%, DiffCSP++ 6.1%;
+  - MiAD 1.3%;
+  - SymmCD 45.9%, CrystalFormer 51.9%.
+  Standardised to the real family mix: real 5.4%, generators 6.5-48%.
+- *After CHGNet relaxation* (the record's relaxed files: `*_CHGNet`, `MiAD_CHGNetfree`), L1-L3 violations are still well above real:
+
+  | Model | All ionic | Oxides |
+  |---|---|---|
+  | SymmCD | 27.7% | 26.0% |
+  | CrystalFormer | 29.0% | 26.9% |
+  | DiffCSP++ | 15.9% | 6.6% |
+  | DiffCSP | 17.8% | 9.0% |
+  | MiAD | 7.6% | 1.5% |
+
+  The DiffCSP and DiffCSP++ relaxed files are 1,000-crystal subsets, not the same crystals. Relaxation cannot change R1.
+- **Caveats.**
+  - Local rules depend on raw coordinates, and SymmCD and CrystalFormer are Wyckoff-first models whose raw positions may be meant only as a starting point.
+  - The rules are proxies for chemistry, not for stability. Whether fixing them raises S.U.N. is **open**: the relaxed and DFT files in the same record could test it, by comparing E_hull for rule-breaking and rule-obeying samples.
+
+---
+
+## M0c. Are rule-breaking generated crystals less stable? (written 2026-12-23, before running)
+
+**Why.** A rule loss or repair step is worth building only if breaking the rules goes with lower stability. FTCP, for example, is 100% composition-valid and 0% stable (agent-reported, MatterGen benchmark).
+
+**Data.** The relaxed generated sets from the figshare record that carry `chgnet_e_above_hull_corrected` (CHGNet energy above the MP hull, eV/atom, as computed by Kazeev et al.). Rules are evaluated on the **relaxed** structures (`results/m0b/*_CHGNet*`).
+
+**Test.** Within the strict ionic class of each model, compare crystals that obey all of L1-L3 with those that break at least one:
+- the share with E_hull <= 0.1 eV/atom ("metastable"), with a two-proportion z-test;
+- the median E_hull.
+
+R1 (charge balance) is tested the same way, on all crystals.
+
+**Predictions.**
+- Rule-breakers have a **lower** metastable share, by at least 5 percentage points, in at least 3 of the models with at least 200 ionic crystals.
+- R1 shows the same direction, with a smaller gap.
+
+**Decision rule.**
+- If the gap is under 5 points or goes the other way in most models, rules are a weak proxy for stability. In that case a rule loss is **not** justified as a route to better S.U.N., only as chemical plausibility.
+- CHGNet E_hull is a model estimate, not DFT; the DFT subsets are too small (about 100) to settle it.
+
+**M0c outcome** (2026-12-23; `results/m0b/m0c_rules_vs_stability.json`, `results/m0b/fig_m0c.png`). Metastable share (CHGNet E_hull at most 0.1 eV/atom), rule obeyed vs broken.
+
+L1-L3 (ionic crystals; all four models have at least 200):
+
+| Model | Obey | Break | Gap |
+|---|---|---|---|
+| SymmCD | 54.9% (n=2,333) | 26.1% (n=893) | +28.8 pts, p = 1e-48 |
+| CrystalFormer | 63.5% | 36.2% | +27.3 pts, p = 7e-6 |
+| DiffCSP | 69.8% | 58.9% | +10.8 pts, p = 0.12 |
+| DiffCSP++ | 57.0% | 52.0% | +5.0 pts, p = 0.51 |
+
+- Median E_hull, obey vs break:
+  - SymmCD 0.085 vs 0.281;
+  - CrystalFormer 0.034 vs 0.164;
+  - DiffCSP 0.058 vs 0.076;
+  - DiffCSP++ 0.080 vs 0.085.
+- R1 gaps: DiffCSP +8.2 (p = 0.02), DiffCSP++ +3.2 (p = 0.47), SymmCD +8.5 (p = 6e-9), CrystalFormer +16.4 (p = 1e-4).
+- **Prediction 1** (gap of at least 5 points in at least 3 models): **held**, 3 of 4. DiffCSP++ is at 4.98.
+- **Prediction 2** (R1 gap smaller than the L1-L3 gap): **held** in all 4.
+- **Reading.** Breaking the local rules goes with much lower stability where models break them often (Wyckoff-first models, about 30% of ionic outputs). Where violations are rare (DiffCSP, DiffCSP++, about 16%), the link is weak and not significant at n of about 300.
+- **Caveats.**
+  - The data are correlational. Rule-breakers may sit in chemistries that are harder anyway; this is not checked by family.
+  - CHGNet E_hull is a model estimate.
+  - This shows the rules *flag* unstable outputs. It does not show that *enforcing* them during training raises S.U.N.: that is **open**, and is the actual experiment to run.

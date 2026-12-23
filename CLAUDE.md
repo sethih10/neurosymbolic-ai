@@ -88,16 +88,26 @@ As of 2026-12-23:
 - The local rules are near-hard for oxides (99.3%) and oxide-halides (99.2%), but soft for chalcogenides (88.6%) and pnictides (76.0%).
 - So rules must be **weighted or family-conditioned**, not ROAD-R-style hard requirements.
 
-**Still running or not written up when this file was last updated**:
-- M0b: rule audit of 7 generators (DiffCSP, DiffCSP++, MatterGen-MP20, MiAD, SymmCD, CrystalFormer, WyFormer+DiffCSP++) against the MP-20 test split.
-- M1: MaxSAT scaling.
-- Per-idea prior-art check of I1-I6, to `refs/prior_art_ideas.json`.
-- The final report `REPORT.md` is not written yet.
+**M0b (measured; 7 generators trained on MP-20, raw samples from figshare, vs the MP-20 test split).**
+- Every generator breaks charge balance 1.6-2.1x as often as real crystals (real 9.0%).
+- The local rules are broken 1.3-2.6x as often (DiffCSP, DiffCSP++, MatterGen-MP20, MiAD, WyFormer+DiffCSP++) and 7.5-8.5x (SymmCD, CrystalFormer).
+- The excess holds *within* anion families. Among oxides, real crystals break the local rules 0.8% of the time; DiffCSP and MatterGen 3.8%, DiffCSP++ 6.1%, SymmCD and CrystalFormer 46-52%.
+- After CHGNet relaxation the excess remains (SymmCD and CrystalFormer about 28% vs 5.7% real).
+
+**M0c (measured; relaxed samples, CHGNet E_hull).**
+- Crystals that break the local rules are less often metastable: SymmCD 26% vs 55%, CrystalFormer 36% vs 63% (both highly significant).
+- For DiffCSP (+10.8 points) and DiffCSP++ (+5.0) the gap is small and not significant at n of about 300.
+- It is correlation only. Whether *enforcing* the rules raises S.U.N. is **open**, and is the experiment to run.
+
+**Still running or not written up**:
+- M1: exact MaxSAT time vs cell size (`results/m1/`).
+- Per-idea prior-art check of I1-I6, to `refs/prior_art_ideas.json` (identifiers still to verify).
+- `REPORT.md` is not written yet.
 
 ## Next steps
 
-1. Run `python -I experiments/m0b_compare.py results/m0b` and record the M0b outcome in `notes/PREREG.md`.
-2. Record M1 in LOG.
+1. (done: M0b and M0c recorded in `notes/PREREG.md`.) Record M1 in LOG.
+2. (M0c follow-up, open) Check the rules-vs-stability link within anion families, and on the DFT subsets in the figshare record.
 3. Read `refs/prior_art_ideas.json` and verify its identifiers with `refs/verify_refs.py`.
 4. Write `REPORT.md`: the answer to the user's two questions, the ranked directions I1-I6 with the strongest case against each, and a 3-month plan. Keep it short; label claims.
 5. Ask the user which direction to pursue. Do not start training runs without asking.

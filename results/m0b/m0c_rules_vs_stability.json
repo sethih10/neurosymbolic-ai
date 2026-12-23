@@ -1,0 +1,105 @@
+{
+ "threshold_eV_per_atom": 0.1,
+ "models": {
+  "DiffCSP_CHGNet": {
+   "n_with_ehull": 1000,
+   "L1-L3": {
+    "n_obey": 258,
+    "n_break": 56,
+    "metastable_obey": 0.6976744186046512,
+    "metastable_break": 0.5892857142857143,
+    "gap_points": 10.838870431893689,
+    "z": 1.5739909344250536,
+    "p": 0.11548954529454547,
+    "median_ehull_obey": 0.0576222240924817,
+    "median_ehull_break": 0.07621164321898585
+   },
+   "R1": {
+    "n_obey": 825,
+    "n_break": 175,
+    "metastable_obey": 0.7563636363636363,
+    "metastable_break": 0.6742857142857143,
+    "gap_points": 8.207792207792208,
+    "z": 2.254034432960176,
+    "p": 0.024194001880060455,
+    "median_ehull_obey": 0.0382164478302033,
+    "median_ehull_break": 0.0463198555840391
+   }
+  },
+  "DiffCSPpp_CHGNet": {
+   "n_with_ehull": 1000,
+   "L1-L3": {
+    "n_obey": 265,
+    "n_break": 50,
+    "metastable_obey": 0.569811320754717,
+    "metastable_break": 0.52,
+    "gap_points": 4.981132075471695,
+    "z": 0.6511260891880745,
+    "p": 0.5149650965458531,
+    "median_ehull_obey": 0.0798997879028338,
+    "median_ehull_break": 0.08528678417205254
+   },
+   "R1": {
+    "n_obey": 856,
+    "n_break": 144,
+    "metastable_obey": 0.5735981308411215,
+    "metastable_break": 0.5416666666666666,
+    "gap_points": 3.1931464174454915,
+    "z": 0.7158832368746547,
+    "p": 0.47406345004721595,
+    "median_ehull_obey": 0.07167543172836316,
+    "median_ehull_break": 0.08126437664032066
+   }
+  },
+  "SymmCD_CHGNet": {
+   "n_with_ehull": 9580,
+   "L1-L3": {
+    "n_obey": 2333,
+    "n_break": 893,
+    "metastable_obey": 0.549078439777111,
+    "metastable_break": 0.2609182530795073,
+    "gap_points": 28.816018669760375,
+    "z": 14.67352443057328,
+    "p": 9.526544881768759e-49,
+    "median_ehull_obey": 0.0849121338500946,
+    "median_ehull_break": 0.2809147383226662
+   },
+   "R1": {
+    "n_obey": 8215,
+    "n_break": 1365,
+    "metastable_obey": 0.5194157029823494,
+    "metastable_break": 0.43443223443223444,
+    "gap_points": 8.498346855011496,
+    "z": 5.8156489423343,
+    "p": 6.039910596711938e-09,
+    "median_ehull_obey": 0.0921895749664312,
+    "median_ehull_break": 0.1336492329502117
+   }
+  },
+  "CrystalFormer_CHGNet": {
+   "n_with_ehull": 992,
+   "L1-L3": {
+    "n_obey": 230,
+    "n_break": 94,
+    "metastable_obey": 0.6347826086956522,
+    "metastable_break": 0.3617021276595745,
+    "gap_points": 27.308048103607767,
+    "z": 4.4892470972828535,
+    "p": 7.147534919776665e-06,
+    "median_ehull_obey": 0.033572678764661246,
+    "median_ehull_break": 0.16439819156044239
+   },
+   "R1": {
+    "n_obey": 842,
+    "n_break": 150,
+    "metastable_obey": 0.6377672209026128,
+    "metastable_break": 0.47333333333333333,
+    "gap_points": 16.443388756927952,
+    "z": 3.809179462228891,
+    "p": 0.00013942873281153542,
+    "median_ehull_obey": 0.0314710140228271,
+    "median_ehull_break": 0.12786012490590365
+   }
+  }
+ }
+}

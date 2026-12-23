@@ -1,0 +1,138 @@
+{
+ "split_test": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.008088235294117618,
+   "halide only": 0.022016222479721903,
+   "oxide + halide": 0.004366812227074246,
+   "chalcogenide (S/Se/Te), no pnictide": 0.10664993726474281,
+   "pnictide (N/P/As), no chalcogenide": 0.21813031161473084
+  },
+  "family_mix": {
+   "oxide only": 0.3775680177679067,
+   "halide only": 0.23958911715713493,
+   "oxide + halide": 0.06357579122709606,
+   "chalcogenide (S/Se/Te), no pnictide": 0.2212659633536924,
+   "pnictide (N/P/As), no chalcogenide": 0.0980011104941699
+  },
+  "real_mix_standardised_violation": 0.05358134369794558
+ },
+ "DiffCSP": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.03756201275690996,
+   "halide only": 0.0453857791225416,
+   "oxide + halide": 0.0429184549356223,
+   "chalcogenide (S/Se/Te), no pnictide": 0.1922503725782414,
+   "pnictide (N/P/As), no chalcogenide": 0.3838028169014085
+  },
+  "family_mix": {
+   "oxide only": 0.43282208588957055,
+   "halide only": 0.202760736196319,
+   "oxide + halide": 0.07147239263803681,
+   "chalcogenide (S/Se/Te), no pnictide": 0.2058282208588957,
+   "pnictide (N/P/As), no chalcogenide": 0.08711656441717791
+  },
+  "real_mix_standardised_violation": 0.1079362943429939
+ },
+ "DiffCSPpp": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.061128526645768066,
+   "halide only": 0.06574923547400613,
+   "oxide + halide": 0.15286624203821653,
+   "chalcogenide (S/Se/Te), no pnictide": 0.22060766182298552,
+   "pnictide (N/P/As), no chalcogenide": 0.44884488448844884
+  },
+  "family_mix": {
+   "oxide only": 0.4054655227200508,
+   "halide only": 0.20781696854146806,
+   "oxide + halide": 0.04988878296790594,
+   "chalcogenide (S/Se/Te), no pnictide": 0.24054655227200508,
+   "pnictide (N/P/As), no chalcogenide": 0.09628217349857007
+  },
+  "real_mix_standardised_violation": 0.14135183414114527
+ },
+ "MatterGen": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.03767897513187646,
+   "halide only": 0.09666666666666668,
+   "oxide + halide": 0.06796116504854366,
+   "chalcogenide (S/Se/Te), no pnictide": 0.1852367688022284,
+   "pnictide (N/P/As), no chalcogenide": 0.3886010362694301
+  },
+  "family_mix": {
+   "oxide only": 0.40994748223663885,
+   "halide only": 0.18535681186283595,
+   "oxide + halide": 0.06363917207290701,
+   "chalcogenide (S/Se/Te), no pnictide": 0.22181031819586036,
+   "pnictide (N/P/As), no chalcogenide": 0.1192462156317578
+  },
+  "real_mix_standardised_violation": 0.12077726730907458
+ },
+ "MiAD": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.013015184381778733,
+   "halide only": 0.019255455712451908,
+   "oxide + halide": 0.04878048780487809,
+   "chalcogenide (S/Se/Te), no pnictide": 0.11494252873563215,
+   "pnictide (N/P/As), no chalcogenide": 0.2768079800498753
+  },
+  "family_mix": {
+   "oxide only": 0.408929627439385,
+   "halide only": 0.2303370786516854,
+   "oxide + halide": 0.03636901241868717,
+   "chalcogenide (S/Se/Te), no pnictide": 0.2057953873447664,
+   "pnictide (N/P/As), no chalcogenide": 0.11856889414547606
+  },
+  "real_mix_standardised_violation": 0.06518913190069044
+ },
+ "SymmCD": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.4587869362363919,
+   "halide only": 0.2148148148148148,
+   "oxide + halide": 0.6616541353383458,
+   "chalcogenide (S/Se/Te), no pnictide": 0.5075075075075075,
+   "pnictide (N/P/As), no chalcogenide": 0.49122807017543857
+  },
+  "family_mix": {
+   "oxide only": 0.42233169129720854,
+   "halide only": 0.22167487684729065,
+   "oxide + halide": 0.04367816091954023,
+   "chalcogenide (S/Se/Te), no pnictide": 0.2187192118226601,
+   "pnictide (N/P/As), no chalcogenide": 0.09359605911330049
+  },
+  "real_mix_standardised_violation": 0.42719078504013674
+ },
+ "CrystalFormer": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.5190839694656488,
+   "halide only": 0.31506849315068497,
+   "oxide + halide": 0.6666666666666667,
+   "chalcogenide (S/Se/Te), no pnictide": 0.5,
+   "pnictide (N/P/As), no chalcogenide": 0.5862068965517242
+  },
+  "family_mix": {
+   "oxide only": 0.40683229813664595,
+   "halide only": 0.2267080745341615,
+   "oxide + halide": 0.046583850931677016,
+   "chalcogenide (S/Se/Te), no pnictide": 0.22981366459627328,
+   "pnictide (N/P/As), no chalcogenide": 0.09006211180124224
+  },
+  "real_mix_standardised_violation": 0.48194225686056325
+ },
+ "WyFormer_DiffCSPpp": {
+  "per_family_all_local_violation": {
+   "oxide only": 0.07407407407407407,
+   "halide only": 0.07042253521126762,
+   "oxide + halide": 0.05882352941176472,
+   "chalcogenide (S/Se/Te), no pnictide": 0.22666666666666668,
+   "pnictide (N/P/As), no chalcogenide": 0.36363636363636365
+  },
+  "family_mix": {
+   "oxide only": 0.4078549848942598,
+   "halide only": 0.21450151057401812,
+   "oxide + halide": 0.0513595166163142,
+   "chalcogenide (S/Se/Te), no pnictide": 0.22658610271903323,
+   "pnictide (N/P/As), no chalcogenide": 0.09969788519637462
+  },
+  "real_mix_standardised_violation": 0.1343706125930951
+ }
+}
