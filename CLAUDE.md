@@ -108,6 +108,26 @@ As of 2026-12-23:
 
 **`REPORT.md` is written**: short answer, prior art, measurements, ranked directions A-E, the case against, the proposed next step.
 
+**M0d (measured, DFT; MatterGen and MiAD, about 10,000 samples each).**
+- Ionic crystals that break L1-L3 are far less often DFT-metastable:
+  - MatterGen 23.6% vs 50.4% (n = 479 / 2,817, p = 1e-27);
+  - MiAD 52.0% vs 80.2% (p = 5e-27);
+  - MatterGen, oxides only: 8.8% vs 42.9%.
+- The weak DiffCSP result in M0c was low power.
+
+**Session of 2026-12-23 (afternoon); the user said "make a try ... and do a more thorough research".**
+- *A1* (MaxSAT repair test): pre-registered.
+  - `experiments/a1_prepare.py` done: 800 crystals, 2,503 structures to relax.
+  - Fully repairable at fixed composition: only 32.5% (prediction of at least 70% missed).
+  - MaxSAT repair raises the Ewald energy more often than it lowers it.
+  - Relaxations: `experiments/a1_relax.sbatch` on gputest (one running job per user, two submitted at most; resumable). Analysis: `experiments/a1_analyse.py results/a1`.
+- *C0* (SGAT on materials MaxSAT): `experiments/c0_sgat.py` (convert, dataset, train, solve).
+  - The authors' code is in `third_party/SGAT-MS` (gitignored), with no pretrained weights, so SGAT is trained on 560 A1 instances and tested on 240 plus the 3 fcc instances.
+  - Our WCNF files use 'h' for hard clauses, which SGAT's parser reads as weight 1; `c0_sgat.py convert` rewrites them with explicit top weights.
+- *Deeper research*: workflow `nesy-materials-deep-research` (5 full-text readers with claim checks, 4 new angles, critic, follow-ups). Corrections so far:
+  - OxiGen's training-time arm was an exact structured likelihood, not a penalty loss, with no training-only arm and one global rule, so it is a weaker threat to direction B than REPORT.md said.
+  - Szymanski & Bartel: random prototypes match generators only on the strict on-hull rate.
+
 ## Next steps
 
 1. **Waiting for the user**: which direction (`REPORT.md` section 4). The recommendation is A, then A1: repair rule-breaking generated samples with a weighted partial MaxSAT over decorations (fixed lattice, hard composition and charge clauses, soft model and rule clauses), relax with CHGNet, and compare the metastable share. Pre-register in `notes/PREREG.md` before running.

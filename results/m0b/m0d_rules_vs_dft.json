@@ -1,0 +1,69 @@
+{
+ "threshold_eV_per_atom": 0.1,
+ "ehull_column": "dft_e_above_hull_corrected",
+ "sets": {
+  "MatterGen_DFT10k": {
+   "n_with_ehull": 9798,
+   "n_ionic": 3296,
+   "L1-L3": {
+    "n_obey": 2817,
+    "n_break": 479,
+    "metastable_obey": 0.5040823571175009,
+    "metastable_break": 0.2359081419624217,
+    "gap_points": 26.817421515507924,
+    "z": 10.878639029528784,
+    "p": 1.4572236827242601e-27,
+    "median_obey": 0.0987645422513932,
+    "median_break": 0.1983056458646444
+   },
+   "R1": {
+    "n_obey": 8150,
+    "n_break": 1648,
+    "metastable_obey": 0.4649079754601227,
+    "metastable_break": 0.3428398058252427,
+    "gap_points": 12.206816963487999,
+    "z": 9.095472969542742,
+    "p": 9.417566944511999e-20,
+    "median_obey": 0.1109056880684642,
+    "median_break": 0.14336363003571456
+   },
+   "L1-L3 oxides only (exploratory)": {
+    "n_obey": 1249,
+    "n_break": 68,
+    "metastable_obey": 0.4291433146517214,
+    "metastable_break": 0.08823529411764706,
+    "gap_points": 34.09080205340743,
+    "z": 5.563079770905216,
+    "p": 2.6505465223323364e-08,
+    "median_obey": 0.1175359790000003,
+    "median_break": 0.3120569949662641
+   }
+  },
+  "MiAD_DFT": {
+   "n_with_ehull": 9852,
+   "n_ionic": 3483,
+   "L1-L3": {
+    "n_obey": 3210,
+    "n_break": 273,
+    "metastable_obey": 0.8015576323987539,
+    "metastable_break": 0.5201465201465202,
+    "gap_points": 28.14111122522337,
+    "z": 10.766791244255062,
+    "p": 4.9391586934837825e-27,
+    "median_obey": 0.031182400069442652,
+    "median_break": 0.0948758666666655
+   },
+   "R1": {
+    "n_obey": 8371,
+    "n_break": 1481,
+    "metastable_obey": 0.7829411061999761,
+    "metastable_break": 0.5617825793382849,
+    "gap_points": 22.115852686169124,
+    "z": 18.11051925961055,
+    "p": 2.632535887364401e-73,
+    "median_obey": 0.0321950259134613,
+    "median_break": 0.0834440833333385
+   }
+  }
+ }
+}

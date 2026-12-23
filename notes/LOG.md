@@ -25,3 +25,11 @@
   - **Reading**:
     - Exact solving is fine for MP-20-sized cells (at most 20 atoms), if the right solver is used: RC2 is a poor choice for frustrated instances with a cardinality constraint.
     - *Certified* optimality gets hard at about 100 sites or more (supercells, ordering of disordered structures, cluster-expansion ground states). That is where a learned solver such as SGAT could add value, against strong baselines (CP-SAT, annealing, simulated bifurcation).
+- 2026-12-23 afternoon: the user asked to "make a try" (A1) and for more thorough research.
+  - Pre-registered M0d, A1 and C0.
+  - mace-torch 0.3.17 installed in `env/`; model copied to `data/mace/` (sha256 75428afe...).
+  - Downloaded from figshare: MatterGen_CHGNet (65498775), MatterGen_DFT10k (65498808), MiAD_DFT (65498820), SymmCD_DFT (65498634), DiffCSP_DFT (65498652).
+  - M0d run.
+  - A1 prepare: 800 crystals (DiffCSP 56, DiffCSP++ 50, CrystalFormer 94, SymmCD 300 of 893, MatterGen 300 of 508), 2,503 tasks, 1,114 s on 4 login-node cores. RC2 solved 742; CP-SAT the other 58 after RC2's 60 s limit.
+  - Bugs fixed before the full run: numpy indices in clauses; CP-SAT variable count; per-process hash seeds replaced by crc32.
+  - GPU jobs: gputest allows one running job and two submitted per user.

@@ -183,3 +183,115 @@ L1-L3 (ionic crystals; all four models have at least 200):
   - The data are correlational. Rule-breakers may sit in chemistries that are harder anyway; this is not checked by family.
   - CHGNet E_hull is a model estimate.
   - This shows the rules *flag* unstable outputs. It does not show that *enforcing* them during training raises S.U.N.: that is **open**, and is the actual experiment to run.
+
+---
+
+## M0d. Rules vs DFT stability for MatterGen and MiAD (written 2026-12-23, before running)
+
+**Why.** M0c used CHGNet E_hull with about 300 ionic crystals per diffusion model and found a weak, non-significant link for DiffCSP and DiffCSP++. The figshare record has **DFT** E_hull (MP-compatible PBE/PBE+U, corrected) for about 10,000 MatterGen and about 10,000 MiAD samples, which removes both weaknesses.
+
+**Data.** `MatterGen_DFT10k` (9,798 rows) and `MiAD_DFT` (9,855 rows), with the DFT-relaxed structures in those files. Same rule audit (strict ionic class), same test as M0c: the share with `dft_e_above_hull_corrected` at most 0.1 eV/atom, obey vs break, plus median E_hull.
+
+**Predictions.**
+- L1-L3: rule-breakers have a lower metastable share for both models, with a gap of at least 5 points and p < 0.01.
+- R1: same direction, with a smaller gap than L1-L3.
+
+**Exploratory addition, written now.** The same gap within the oxide family only. This checks whether the link survives inside one family, which addresses the confound noted in M0c.
+
+**Decision rule.** If the L1-L3 gap is under 5 points or not significant for both models, the rules are a weak stability signal for diffusion models, and A/B lose their main motivation for that model class.
+
+---
+
+## A1. Does a MaxSAT repair of rule-breaking generated crystals make them more stable? (written 2026-12-23, before running)
+
+**Question.** Is breaking the local rules a *lever* (fixing it lowers the energy) or only a *symptom* of a bad structure? M0c is correlational; A1 intervenes.
+
+**Population.**
+- Strict-ionic crystals that break at least one of L1-L3, in the CHGNet-relaxed generated sets that have E_hull: DiffCSP, DiffCSP++, CrystalFormer, SymmCD and MatterGen-MP20 (`*_CHGNet`, figshare).
+- At most 300 per model, drawn at random with seed 0; all of them where fewer exist.
+- The rules are evaluated on those relaxed structures (as in M0c).
+
+**Arms.** Every arm keeps the lattice, the positions and the composition. Only the species-to-site assignment changes.
+1. **orig**: unchanged.
+2. **maxsat**: weighted partial MaxSAT re-decoration.
+   - Variables: x(site, species).
+   - Hard clauses: exactly one species per site; species counts equal the original counts (cardinality encodings).
+   - Soft clauses with weight N+1 (N = number of sites):
+     - L1: for every site pair (including periodic images) closer than 1.25 x the sum of covalent radii for an anion pair (a, b), the clause (not x(i,a) or not x(j,b));
+     - L2/L3: for every site i and each species s at i, "some site in i's nearest-neighbour shell (within 0.001 Å of its nearest distance, images included) has the opposite sign".
+   - Soft unit clauses with weight 1: keep the original species. So the repair fixes as many rule clauses as possible, then changes as few sites as possible (ROAD-R's minimal-change repair).
+   - Solver: RC2 with a 60 s limit; CP-SAT on the same clauses if RC2 times out.
+   - The instances are saved as WCNF for C0.
+3. **random**: a random re-decoration that changes the same number of sites as maxsat (seed fixed per crystal). This controls for "any re-decoration plus relaxation".
+4. **ewald**: the re-decoration with the lowest Ewald energy.
+   - Charges: formal oxidation states from pymatgen's most likely `oxi_state_guesses` for the composition.
+   - Search: exhaustive when there are at most 200,000 distinct decorations, otherwise the best of 8 swap-annealing runs.
+   - This is a physics baseline: is logic any better than electrostatics?
+
+**Relaxation.**
+- Every arm is relaxed with MACE-MPA-0 (medium; `data/mace/`, sha256 75428afe...) in float64.
+- ASE FIRE with FrechetCellFilter (positions and cell), fmax 0.05 eV/Å, at most 500 steps.
+- The same protocol is used for all arms, including orig (a re-relaxation of the CHGNet-relaxed structure).
+
+**Outcomes.** The composition is unchanged, so the E_hull difference equals the energy difference per atom. Hence:
+- *Primary*: paired ΔE_maxsat = E(maxsat) − E(orig), in eV/atom after relaxation, over **repairable** crystals (maxsat changed at least one site). The count of unrepairable crystals is reported separately.
+- *Secondary*:
+  - ΔE_maxsat − ΔE_random (paired);
+  - ΔE_ewald and ΔE_maxsat − ΔE_ewald (paired);
+  - the share with ΔE < −0.01 eV/atom;
+  - L1-L3 satisfied after relaxation, maxsat arm;
+  - an approximate metastable share: figshare CHGNet E_hull of orig + ΔE (it mixes potentials, so labelled approximate);
+  - per-model results;
+  - solver time.
+- *Statistics*: medians with bootstrap 95% intervals (10,000 resamples, seed 0); Wilcoxon signed-rank tests.
+
+**Decision rules.**
+- **Repair is a lever**: pooled median ΔE_maxsat ≤ −0.010 eV/atom with the upper end of its 95% interval below 0, **and** maxsat beats random (paired median difference < 0, Wilcoxon p < 0.01).
+- **Rules are a symptom only**: pooled median ΔE_maxsat > −0.005 eV/atom.
+- **Physics beats logic**: the paired median of ΔE_ewald − ΔE_maxsat ≤ −0.010 eV/atom with p < 0.01.
+
+**My predictions.**
+- Repair is feasible (all rule clauses satisfied at fixed composition) for at least 70% of rule-breakers.
+- Pooled median ΔE_maxsat ≤ −0.010 eV/atom: clearly negative for SymmCD and CrystalFormer (−0.02 to −0.10); near zero (between −0.01 and 0) for DiffCSP, DiffCSP++ and MatterGen.
+- Random re-decoration raises the energy: median ΔE_random ≥ +0.02 eV/atom.
+- Ewald does at least as well as maxsat (median ΔE_ewald ≤ median ΔE_maxsat), and better by at least 0.01 eV/atom for at least half of the models.
+- At least 80% of maxsat-repaired crystals still satisfy L1-L3 after relaxation.
+
+---
+
+## C0. Can SGAT itself solve these materials MaxSAT instances? (exploratory, written 2026-12-23, before running)
+
+**What.** Run the authors' SGAT local-search solver (github.com/sotam2369/SGAT-MS, Apache-2.0) on:
+- (a) the A1 repair instances (WCNF; hard clauses passed as soft clauses of weight 1 + the total soft weight, because SGAT does not support hard clauses);
+- (b) the M1 fcc decoration instances (32, 108 and 256 sites; hard cardinality clauses treated the same way).
+
+Compare with RC2/CP-SAT optima or bounds and with swap annealing.
+
+**Measures.**
+- the share of instances where SGAT's final assignment satisfies every hard clause;
+- the share where it reaches the exact optimum (a);
+- the energy gap to CP-SAT's best (b);
+- the time taken.
+
+**Predictions.**
+- (a) Tiny instances: SGAT satisfies all hard clauses in at least 90% and reaches the optimum in at least 70%.
+- (b) SGAT either breaks the composition constraint, or ends at least 2% above the best known energy, on the 108- and 256-site instances. Hard cardinality constraints are the weakness its authors name.
+
+**M0d outcome** (2026-12-23; `results/m0b/m0d_rules_vs_dft.json`, `results/m0b/fig_m0d.png`). Rules evaluated on the DFT-relaxed structures. Metastable = DFT E_hull (corrected) at most 0.1 eV/atom.
+
+| Set | Rule | Obey | Break | Gap |
+|---|---|---|---|---|
+| MatterGen | L1-L3 (n = 2,817 / 479 ionic) | 50.4% | 23.6% | +26.8 pts, p = 1e-27 |
+| MatterGen | median E_hull, L1-L3 | 0.099 | 0.198 eV/atom | |
+| MiAD | L1-L3 (n = 3,210 / 273) | 80.2% | 52.0% | +28.1 pts, p = 5e-27 |
+| MiAD | median E_hull, L1-L3 | 0.031 | 0.095 eV/atom | |
+| MatterGen | R1 | 46.5% | 34.3% | +12.2 pts, p = 9e-20 |
+| MiAD | R1 | 78.3% | 56.2% | +22.1 pts, p = 3e-73 |
+| MatterGen, oxides only (exploratory) | L1-L3 (n = 1,249 / 68) | 42.9% | 8.8% | +34.1 pts, p = 3e-8 |
+
+- **Prediction 1** (L1-L3 gap of at least 5 points with p < 0.01 for both models): **held**.
+- **Prediction 2** (R1 gap smaller than L1-L3): **held** for both.
+- **Reading.**
+  - With DFT and about 3,300 ionic crystals per model, rule-breaking is a strong instability signal for diffusion models too. The weak DiffCSP and DiffCSP++ result in M0c (n of about 300, CHGNet) was low power, not absence.
+  - Within oxides alone the gap is even larger, so a composition-family confound does not explain it for MatterGen.
+  - This is still correlational; A1 tests the intervention.

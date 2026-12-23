@@ -1,0 +1,32 @@
+{
+ "population": {
+  "DiffCSP_CHGNet": {
+   "n_breakers": 56,
+   "n_selected": 56
+  },
+  "DiffCSPpp_CHGNet": {
+   "n_breakers": 50,
+   "n_selected": 50
+  },
+  "CrystalFormer_CHGNet": {
+   "n_breakers": 94,
+   "n_selected": 94
+  },
+  "SymmCD_CHGNet": {
+   "n_breakers": 893,
+   "n_selected": 300
+  },
+  "MatterGen_CHGNet": {
+   "n_breakers": 508,
+   "n_selected": 300
+  }
+ },
+ "n_crystals": 800,
+ "n_tasks": 2503,
+ "seconds": 1113.9078147411346,
+ "settings": {
+  "rc2_timeout_s": 60,
+  "exhaustive_max": 200000,
+  "cap": 300
+ }
+}
