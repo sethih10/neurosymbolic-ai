@@ -1,0 +1,31 @@
+{
+ "set": "m1",
+ "model_id": "2",
+ "timeout_s": 120.0,
+ "results": [
+  {
+   "file": "fcc_108.wcnf",
+   "fuzzy_cost": 165867,
+   "hard_viol": 51,
+   "soft_cost": 576,
+   "n_candidates": 601,
+   "seconds": 120.35564732551575
+  },
+  {
+   "file": "fcc_256.wcnf",
+   "fuzzy_cost": 961697,
+   "hard_viol": 125,
+   "soft_cost": 1572,
+   "n_candidates": 157,
+   "seconds": 120.41528820991516
+  },
+  {
+   "file": "fcc_32.wcnf",
+   "fuzzy_cost": 10539,
+   "hard_viol": 12,
+   "soft_cost": 159,
+   "n_candidates": 3512,
+   "seconds": 120.34285378456116
+  }
+ ]
+}

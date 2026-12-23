@@ -295,3 +295,49 @@ Compare with RC2/CP-SAT optima or bounds and with swap annealing.
   - With DFT and about 3,300 ionic crystals per model, rule-breaking is a strong instability signal for diffusion models too. The weak DiffCSP and DiffCSP++ result in M0c (n of about 300, CHGNet) was low power, not absence.
   - Within oxides alone the gap is even larger, so a composition-family confound does not explain it for MatterGen.
   - This is still correlational; A1 tests the intervention.
+
+**C0 outcome** (2026-12-23; `results/c0/sgat_a1.json`, `results/c0/sgat_m1.json`, training log `data/c0/plots/train_1/`):
+- **Setup.**
+  - The authors' code has no pretrained weights, so SGAT (6 layers, 2 heads, Gödel t-norm, Adam lr 2e-3, batch 4: the paper's settings) was trained without labels on 560 A1 repair instances for 100 epochs (7.7 min on CPU).
+  - Training metric (the share of clause weight satisfied in one forward pass, hard clauses at the top weight): 0.975 on the 240 held-out instances.
+  - Then the authors' LS-SGAT ran per instance (5 s for A1, 120 s for fcc).
+- **(a) A1 repair instances (n = 240 held out).**
+  - All hard clauses satisfied: 1 of 240 by SGAT's own cost. The other 239 break hard clauses (median cost of about 10 x the hard weight, i.e. about 10 broken hard clauses).
+  - The one "success" reports cost 0, below the proven optimum of 2. SGAT's cost is computed from rounded *fuzzy* clause values, not from a 0/1 assignment; a variable at 0.5 counts as satisfying both polarities. That cost can only under-state the Boolean cost, so the infeasibility of the other 239 is certain, and the one success is not certified.
+  - Exact optimum reached: 0 of 240. RC2 or CP-SAT solve all 240 exactly in milliseconds to seconds.
+  - **Prediction (all hard clauses satisfied in at least 90%, optimum in at least 70%): failed** by a wide margin.
+- **(b) fcc decoration (32, 108 and 256 sites).** SGAT breaks the composition constraint at every size: cost 13,138 / 172,509 / 977,101 against hard weights 865 / 3,241 / 7,681. CP-SAT and annealing reach 128 / 432 / 1,024. **Prediction (b) held.**
+- **Reading.**
+  - As published, SGAT cannot handle the hard constraints that every materials decoration problem has (one species per site, fixed composition). This is the limitation its authors state.
+  - Two features make it worse: the auxiliary variables of CNF cardinality encodings, and soft weights (the instance's own preferences) being tiny next to the hard weights.
+  - Direction C therefore needs a method change first, not just an application: native one-hot or cardinality handling (e.g. a Sinkhorn or one-hot head as in GNT-CSP) or hard-before-soft training (Liu et al. 2611.15091).
+
+**C0 deviation and rerun** (2026-12-23):
+- **Problem.** A reading agent (deep-research workflow) found that the first C0 training run did **not** use the paper's model. It used hidden size 1 (the code default) instead of the paper's 4 channels, the normalisation layer off instead of on, and input randomisation 0.1 instead of the authors' 1. The trained model had 128 parameters.
+- **Rerun.** C0 is rerun with the authors' own `script/experiments/experiment1-2.sh` settings (hidden 4, normalisation, trans-prob 1, edge dimension 4, layers 6, heads 2, Gödel, Adam lr 2e-3, batch 4), except 300 epochs instead of 2,500 (CPU time).
+- **Reporting.** The first run's results above are kept and labelled "mis-configured run". The rerun is the one to judge SGAT by.
+
+**C0 rerun outcome, correctly configured model** (2026-12-23; `data/c0/plots/train_2`; results in `results/c0/sgat_a1.json`, `sgat_m1.json`, `sgat_exact_a1.json`, `sgat_exact_m1.json`; the first run's files are renamed `*_misconfigured_model1.json`):
+- **Training.** Authors' settings, 300 epochs, 41 min on CPU. Best held-out training metric 0.988 (0.975 for the mis-configured model).
+- **Exact scoring** (added; it does not change the pre-registered measures, it makes them exact). LS-SGAT reports only a fuzzy cost, so every candidate assignment it visits is rounded to 0/1 and scored exactly against the WCNF, and the best one is kept. This is generous: SGAT is credited with any point on its path.
+- **(a) A1 repair instances, 240 held out, 5 s each.**
+  - SGAT's own cost: 13 of 240 look feasible, but all 13 report a cost below the proven optimum.
+  - Exact scoring of about 200 candidates per instance: **0 of 240 feasible**. The best candidate breaks a median of 6 hard clauses (minimum 1).
+  - RC2 or CP-SAT solve all 240 exactly.
+  - **Prediction (a): failed.**
+- **(b) fcc decoration, 120 s each.**
+  - Best SGAT candidate breaks 12 / 51 / 125 hard clauses at 32 / 108 / 256 sites; its soft cost is 159 / 576 / 1,572.
+  - CP-SAT: 128 / 432 / 1,024 (proven optimal at 32). Annealing: 128 / 432 / 1,048.
+  - **Prediction (b): held.**
+- **Conclusion.**
+  - As published, SGAT does not solve materials decoration problems. Their defining constraints (one species per site, fixed composition) are hard clauses, and SGAT handles them only as heavy weights.
+  - Agent-reported: the authors' own MaxSAT Evaluation 2026 entry, SGAT-NuWLS-c, avoids the problem by letting a classical solver (NuWLS) handle feasibility, with SGAT only guiding its choices.
+
+**A1 addition: cross-check with a second potential** (written 2026-12-23, after an interim look at 286 of the crystals for debugging the analysis script, before the final run).
+- **Why.** The research workflow found (agent-reported, FP-DeErr) that MACE misranks orderings of one structure fairly often, with misranked pairs about 12 meV/atom apart. That is close to A1's −0.010 eV/atom threshold.
+- **Check.** Single-point CHGNet (v0.3.0 weights, chgnet 0.4.2) energies of the MACE-relaxed structures of every arm. Report:
+  - the paired ΔE by CHGNet;
+  - the sign agreement with MACE for |ΔE_MACE| > 0.02 eV/atom;
+  - whether the pooled median ΔE_maxsat has the same sign under both potentials.
+- **Prediction.** Sign agreement of at least 70% where |ΔE_MACE| > 0.02, and the same sign for the pooled median.
+- **Rule.** If the pooled median's sign differs between potentials, A1's energy conclusion is reported as potential-dependent (not settled).

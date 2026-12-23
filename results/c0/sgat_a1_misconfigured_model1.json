@@ -1,0 +1,1687 @@
+{
+ "set": "a1",
+ "model_id": "1",
+ "timeout_s": 5.0,
+ "results": [
+  {
+   "file": "CrystalFormer_CHGNet__117.wcnf",
+   "cost": 130,
+   "seconds": 5.184136390686035,
+   "top": 65,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__209.wcnf",
+   "cost": 6086,
+   "seconds": 5.2183263301849365,
+   "top": 507,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__211.wcnf",
+   "cost": 41670,
+   "seconds": 5.220816135406494,
+   "top": 2193,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__213.wcnf",
+   "cost": 19176,
+   "seconds": 5.201432704925537,
+   "top": 1743,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__216.wcnf",
+   "cost": 114978,
+   "seconds": 5.184018850326538,
+   "top": 4599,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__254.wcnf",
+   "cost": 7498,
+   "seconds": 5.15940260887146,
+   "top": 1071,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__26.wcnf",
+   "cost": 192456,
+   "seconds": 5.112267971038818,
+   "top": 8019,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__274.wcnf",
+   "cost": 6120,
+   "seconds": 5.1071062088012695,
+   "top": 765,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__350.wcnf",
+   "cost": 12532,
+   "seconds": 5.092355012893677,
+   "top": 1139,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__376.wcnf",
+   "cost": 11425,
+   "seconds": 5.097723722457886,
+   "top": 816,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__385.wcnf",
+   "cost": 17768,
+   "seconds": 5.088203191757202,
+   "top": 1615,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__386.wcnf",
+   "cost": 55442,
+   "seconds": 5.106842517852783,
+   "top": 3465,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__389.wcnf",
+   "cost": 55490,
+   "seconds": 5.122168064117432,
+   "top": 3699,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__446.wcnf",
+   "cost": 140354,
+   "seconds": 5.116559982299805,
+   "top": 5848,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__719.wcnf",
+   "cost": 50142,
+   "seconds": 5.090163469314575,
+   "top": 2507,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__736.wcnf",
+   "cost": 60987,
+   "seconds": 5.08475661277771,
+   "top": 2541,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__740.wcnf",
+   "cost": 20177,
+   "seconds": 5.105787515640259,
+   "top": 1261,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__812.wcnf",
+   "cost": 5512,
+   "seconds": 5.1140217781066895,
+   "top": 689,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__846.wcnf",
+   "cost": 21064,
+   "seconds": 5.1082940101623535,
+   "top": 1620,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__849.wcnf",
+   "cost": 23187,
+   "seconds": 5.130598545074463,
+   "top": 1449,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__855.wcnf",
+   "cost": 17788,
+   "seconds": 5.09311318397522,
+   "top": 1617,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__857.wcnf",
+   "cost": 16150,
+   "seconds": 5.095396041870117,
+   "top": 1242,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__9.wcnf",
+   "cost": 316848,
+   "seconds": 5.096047639846802,
+   "top": 6601,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__91.wcnf",
+   "cost": 138913,
+   "seconds": 5.100582599639893,
+   "top": 4961,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__920.wcnf",
+   "cost": 87563,
+   "seconds": 5.130181550979614,
+   "top": 3243,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__979.wcnf",
+   "cost": 48892,
+   "seconds": 5.110346078872681,
+   "top": 2037,
+   "hard_ok": false
+  },
+  {
+   "file": "CrystalFormer_CHGNet__990.wcnf",
+   "cost": 3641,
+   "seconds": 5.107176780700684,
+   "top": 728,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__112.wcnf",
+   "cost": 15180,
+   "seconds": 5.109822034835815,
+   "top": 1380,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__120.wcnf",
+   "cost": 5940,
+   "seconds": 5.102944850921631,
+   "top": 594,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__170.wcnf",
+   "cost": 26460,
+   "seconds": 5.100607633590698,
+   "top": 1323,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__185.wcnf",
+   "cost": 399,
+   "seconds": 5.109715700149536,
+   "top": 133,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__35.wcnf",
+   "cost": 190,
+   "seconds": 5.071703672409058,
+   "top": 95,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__455.wcnf",
+   "cost": 17207,
+   "seconds": 5.108065605163574,
+   "top": 1564,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__461.wcnf",
+   "cost": 11896,
+   "seconds": 5.100498676300049,
+   "top": 915,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__466.wcnf",
+   "cost": 4082,
+   "seconds": 5.158802032470703,
+   "top": 583,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__489.wcnf",
+   "cost": 3069,
+   "seconds": 5.129086971282959,
+   "top": 341,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__599.wcnf",
+   "cost": 8828,
+   "seconds": 5.115272283554077,
+   "top": 1261,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__60.wcnf",
+   "cost": 637,
+   "seconds": 5.113963842391968,
+   "top": 203,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__711.wcnf",
+   "cost": 4590,
+   "seconds": 5.1055989265441895,
+   "top": 459,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__760.wcnf",
+   "cost": 4914,
+   "seconds": 5.09385347366333,
+   "top": 546,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__853.wcnf",
+   "cost": 30785,
+   "seconds": 5.102716684341431,
+   "top": 3420,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__888.wcnf",
+   "cost": 273,
+   "seconds": 5.1045989990234375,
+   "top": 91,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__894.wcnf",
+   "cost": 2016,
+   "seconds": 5.103187084197998,
+   "top": 504,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__919.wcnf",
+   "cost": 24196,
+   "seconds": 5.102097511291504,
+   "top": 1344,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSP_CHGNet__976.wcnf",
+   "cost": 91314,
+   "seconds": 5.148440599441528,
+   "top": 5073,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__110.wcnf",
+   "cost": 6281,
+   "seconds": 5.062818288803101,
+   "top": 897,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__136.wcnf",
+   "cost": 40,
+   "seconds": 5.091008424758911,
+   "top": 40,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__224.wcnf",
+   "cost": 55948,
+   "seconds": 5.087030649185181,
+   "top": 2331,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__309.wcnf",
+   "cost": 5501,
+   "seconds": 5.1505608558654785,
+   "top": 550,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__316.wcnf",
+   "cost": 13654,
+   "seconds": 5.097588777542114,
+   "top": 1241,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__344.wcnf",
+   "cost": 4730,
+   "seconds": 5.103105068206787,
+   "top": 473,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__46.wcnf",
+   "cost": 4510,
+   "seconds": 5.095865964889526,
+   "top": 451,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__469.wcnf",
+   "cost": 15795,
+   "seconds": 5.105954885482788,
+   "top": 1053,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__557.wcnf",
+   "cost": 11716,
+   "seconds": 5.100984811782837,
+   "top": 1065,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__606.wcnf",
+   "cost": 2150,
+   "seconds": 5.095081090927124,
+   "top": 430,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__713.wcnf",
+   "cost": 5304,
+   "seconds": 5.1026246547698975,
+   "top": 663,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__778.wcnf",
+   "cost": 18135,
+   "seconds": 5.101785898208618,
+   "top": 1209,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__786.wcnf",
+   "cost": 7737,
+   "seconds": 5.089008808135986,
+   "top": 1105,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__802.wcnf",
+   "cost": 321172,
+   "seconds": 5.112979888916016,
+   "top": 8029,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__824.wcnf",
+   "cost": 18734,
+   "seconds": 5.097420692443848,
+   "top": 1703,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__894.wcnf",
+   "cost": 4348,
+   "seconds": 5.100258827209473,
+   "top": 621,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__91.wcnf",
+   "cost": 2387,
+   "seconds": 5.0953755378723145,
+   "top": 341,
+   "hard_ok": false
+  },
+  {
+   "file": "DiffCSPpp_CHGNet__999.wcnf",
+   "cost": 49394,
+   "seconds": 5.097305059432983,
+   "top": 3087,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__126.wcnf",
+   "cost": 27722,
+   "seconds": 5.097594976425171,
+   "top": 1848,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__1416.wcnf",
+   "cost": 9204,
+   "seconds": 5.098066568374634,
+   "top": 767,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__1447.wcnf",
+   "cost": 26267,
+   "seconds": 5.11054253578186,
+   "top": 1751,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__1772.wcnf",
+   "cost": 8321,
+   "seconds": 5.095515727996826,
+   "top": 1040,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__1898.wcnf",
+   "cost": 18667,
+   "seconds": 5.0940797328948975,
+   "top": 2074,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2005.wcnf",
+   "cost": 1080,
+   "seconds": 5.057762145996094,
+   "top": 342,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__201.wcnf",
+   "cost": 3740,
+   "seconds": 5.094952821731567,
+   "top": 340,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2015.wcnf",
+   "cost": 1350,
+   "seconds": 5.093184232711792,
+   "top": 225,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2022.wcnf",
+   "cost": 7202,
+   "seconds": 5.086853504180908,
+   "top": 900,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__203.wcnf",
+   "cost": 1960,
+   "seconds": 5.10103964805603,
+   "top": 280,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2332.wcnf",
+   "cost": 3010,
+   "seconds": 5.0517661571502686,
+   "top": 430,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2556.wcnf",
+   "cost": 13680,
+   "seconds": 5.0970964431762695,
+   "top": 855,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__256.wcnf",
+   "cost": 5512,
+   "seconds": 5.10699987411499,
+   "top": 689,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2629.wcnf",
+   "cost": 4181,
+   "seconds": 5.090422868728638,
+   "top": 418,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2668.wcnf",
+   "cost": 2223,
+   "seconds": 5.107882499694824,
+   "top": 741,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2690.wcnf",
+   "cost": 483,
+   "seconds": 5.101013898849487,
+   "top": 161,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__2856.wcnf",
+   "cost": 45,
+   "seconds": 5.054317235946655,
+   "top": 45,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3074.wcnf",
+   "cost": 3240,
+   "seconds": 5.085822105407715,
+   "top": 360,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3139.wcnf",
+   "cost": 805,
+   "seconds": 5.085402965545654,
+   "top": 161,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3484.wcnf",
+   "cost": 876,
+   "seconds": 5.088849067687988,
+   "top": 175,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3746.wcnf",
+   "cost": 31819,
+   "seconds": 5.1108667850494385,
+   "top": 2121,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3791.wcnf",
+   "cost": 4961,
+   "seconds": 5.084335803985596,
+   "top": 451,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3939.wcnf",
+   "cost": 21529,
+   "seconds": 5.103843927383423,
+   "top": 1656,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__3948.wcnf",
+   "cost": 255,
+   "seconds": 5.09186315536499,
+   "top": 85,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4113.wcnf",
+   "cost": 3511,
+   "seconds": 5.098569869995117,
+   "top": 702,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4156.wcnf",
+   "cost": 3697,
+   "seconds": 5.097413539886475,
+   "top": 528,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4180.wcnf",
+   "cost": 2332,
+   "seconds": 5.076086521148682,
+   "top": 333,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4527.wcnf",
+   "cost": 1851,
+   "seconds": 5.142723798751831,
+   "top": 370,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4576.wcnf",
+   "cost": 315,
+   "seconds": 5.092805624008179,
+   "top": 105,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4699.wcnf",
+   "cost": 33862,
+   "seconds": 5.110933780670166,
+   "top": 1881,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4769.wcnf",
+   "cost": 2041,
+   "seconds": 5.099198818206787,
+   "top": 408,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__487.wcnf",
+   "cost": 2268,
+   "seconds": 5.107112407684326,
+   "top": 324,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__4875.wcnf",
+   "cost": 1154,
+   "seconds": 5.094978332519531,
+   "top": 288,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5022.wcnf",
+   "cost": 12675,
+   "seconds": 5.123537540435791,
+   "top": 845,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5188.wcnf",
+   "cost": 3186,
+   "seconds": 5.112057685852051,
+   "top": 637,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5195.wcnf",
+   "cost": 1950,
+   "seconds": 5.063770294189453,
+   "top": 325,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5330.wcnf",
+   "cost": 2584,
+   "seconds": 5.106457233428955,
+   "top": 369,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5391.wcnf",
+   "cost": 29571,
+   "seconds": 5.086829900741577,
+   "top": 1848,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5434.wcnf",
+   "cost": 4824,
+   "seconds": 5.142423868179321,
+   "top": 689,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5436.wcnf",
+   "cost": 2256,
+   "seconds": 5.081977367401123,
+   "top": 451,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5448.wcnf",
+   "cost": 11050,
+   "seconds": 5.089833498001099,
+   "top": 1105,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__5814.wcnf",
+   "cost": 9555,
+   "seconds": 5.102717161178589,
+   "top": 637,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__61.wcnf",
+   "cost": 7371,
+   "seconds": 5.105103969573975,
+   "top": 670,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6152.wcnf",
+   "cost": 1001,
+   "seconds": 5.100391626358032,
+   "top": 200,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6163.wcnf",
+   "cost": 1702,
+   "seconds": 5.100802183151245,
+   "top": 243,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6322.wcnf",
+   "cost": 3257,
+   "seconds": 5.1006293296813965,
+   "top": 407,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6341.wcnf",
+   "cost": 728,
+   "seconds": 5.097400903701782,
+   "top": 182,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6358.wcnf",
+   "cost": 3412,
+   "seconds": 5.053857088088989,
+   "top": 341,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6746.wcnf",
+   "cost": 2106,
+   "seconds": 5.097458362579346,
+   "top": 351,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__6751.wcnf",
+   "cost": 618,
+   "seconds": 5.103451251983643,
+   "top": 154,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__712.wcnf",
+   "cost": 255,
+   "seconds": 5.092079401016235,
+   "top": 85,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__7237.wcnf",
+   "cost": 1954,
+   "seconds": 5.102764844894409,
+   "top": 279,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__7291.wcnf",
+   "cost": 3970,
+   "seconds": 5.101137638092041,
+   "top": 441,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__7487.wcnf",
+   "cost": 14197,
+   "seconds": 5.0940704345703125,
+   "top": 1014,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__7783.wcnf",
+   "cost": 9010,
+   "seconds": 5.091602802276611,
+   "top": 819,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__7873.wcnf",
+   "cost": 399,
+   "seconds": 5.140005588531494,
+   "top": 133,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__7982.wcnf",
+   "cost": 1954,
+   "seconds": 5.0907158851623535,
+   "top": 279,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8101.wcnf",
+   "cost": 5968,
+   "seconds": 5.105086803436279,
+   "top": 663,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8104.wcnf",
+   "cost": 4801,
+   "seconds": 5.105916500091553,
+   "top": 480,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8230.wcnf",
+   "cost": 24473,
+   "seconds": 5.060155630111694,
+   "top": 1064,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8247.wcnf",
+   "cost": 3202,
+   "seconds": 5.10894775390625,
+   "top": 320,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8371.wcnf",
+   "cost": 1312,
+   "seconds": 5.0965611934661865,
+   "top": 328,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8469.wcnf",
+   "cost": 1706,
+   "seconds": 5.094647645950317,
+   "top": 341,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8681.wcnf",
+   "cost": 1980,
+   "seconds": 5.097766160964966,
+   "top": 330,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8697.wcnf",
+   "cost": 2256,
+   "seconds": 5.087749719619751,
+   "top": 451,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__874.wcnf",
+   "cost": 624,
+   "seconds": 5.110256910324097,
+   "top": 208,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8869.wcnf",
+   "cost": 2256,
+   "seconds": 5.1070122718811035,
+   "top": 451,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__8926.wcnf",
+   "cost": 53871,
+   "seconds": 5.08975887298584,
+   "top": 2835,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9158.wcnf",
+   "cost": 1485,
+   "seconds": 5.105532169342041,
+   "top": 495,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9343.wcnf",
+   "cost": 2310,
+   "seconds": 5.091328382492065,
+   "top": 462,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__940.wcnf",
+   "cost": 11103,
+   "seconds": 5.09680438041687,
+   "top": 793,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9428.wcnf",
+   "cost": 4551,
+   "seconds": 5.107831954956055,
+   "top": 650,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9494.wcnf",
+   "cost": 130,
+   "seconds": 5.06147027015686,
+   "top": 65,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9645.wcnf",
+   "cost": 5017,
+   "seconds": 5.084489345550537,
+   "top": 418,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9672.wcnf",
+   "cost": 40,
+   "seconds": 5.0918192863464355,
+   "top": 40,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9716.wcnf",
+   "cost": 12038,
+   "seconds": 5.08820104598999,
+   "top": 1003,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9761.wcnf",
+   "cost": 882,
+   "seconds": 5.060014247894287,
+   "top": 147,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9924.wcnf",
+   "cost": 55,
+   "seconds": 5.074931621551514,
+   "top": 55,
+   "hard_ok": false
+  },
+  {
+   "file": "MatterGen_CHGNet__9961.wcnf",
+   "cost": 10165,
+   "seconds": 5.089885711669922,
+   "top": 847,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1006.wcnf",
+   "cost": 1320,
+   "seconds": 5.088618040084839,
+   "top": 220,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1149.wcnf",
+   "cost": 8904,
+   "seconds": 5.088393926620483,
+   "top": 1113,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1161.wcnf",
+   "cost": 693,
+   "seconds": 5.104814767837524,
+   "top": 231,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1395.wcnf",
+   "cost": 315,
+   "seconds": 5.07025671005249,
+   "top": 105,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1416.wcnf",
+   "cost": 46464,
+   "seconds": 5.088374376296997,
+   "top": 1936,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1611.wcnf",
+   "cost": 32914,
+   "seconds": 5.1062867641448975,
+   "top": 2057,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__1697.wcnf",
+   "cost": 48016,
+   "seconds": 5.110830783843994,
+   "top": 3201,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2030.wcnf",
+   "cost": 16514,
+   "seconds": 5.093363046646118,
+   "top": 1501,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2071.wcnf",
+   "cost": 2521,
+   "seconds": 5.083190679550171,
+   "top": 360,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2226.wcnf",
+   "cost": 101591,
+   "seconds": 5.105707883834839,
+   "top": 3277,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2381.wcnf",
+   "cost": 12157,
+   "seconds": 5.113536596298218,
+   "top": 1105,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2477.wcnf",
+   "cost": 635490,
+   "seconds": 5.086631774902344,
+   "top": 14122,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2551.wcnf",
+   "cost": 29486,
+   "seconds": 5.089603900909424,
+   "top": 2457,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__275.wcnf",
+   "cost": 23334,
+   "seconds": 5.091833114624023,
+   "top": 2121,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2782.wcnf",
+   "cost": 1872,
+   "seconds": 5.11248254776001,
+   "top": 624,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2791.wcnf",
+   "cost": 1039399,
+   "seconds": 5.196120500564575,
+   "top": 32481,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2869.wcnf",
+   "cost": 60744,
+   "seconds": 5.130207777023315,
+   "top": 3197,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2890.wcnf",
+   "cost": 79700,
+   "seconds": 5.150843858718872,
+   "top": 5313,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2975.wcnf",
+   "cost": 17894,
+   "seconds": 5.106136798858643,
+   "top": 1278,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__2991.wcnf",
+   "cost": 16595,
+   "seconds": 5.155003309249878,
+   "top": 1037,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3184.wcnf",
+   "cost": 12302,
+   "seconds": 5.106014251708984,
+   "top": 1118,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3196.wcnf",
+   "cost": 21530,
+   "seconds": 5.100595951080322,
+   "top": 1957,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3371.wcnf",
+   "cost": 3550,
+   "seconds": 5.110955238342285,
+   "top": 507,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3372.wcnf",
+   "cost": 15122,
+   "seconds": 5.107828378677368,
+   "top": 945,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3505.wcnf",
+   "cost": 3224,
+   "seconds": 5.096928358078003,
+   "top": 403,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3555.wcnf",
+   "cost": 2206,
+   "seconds": 5.093952178955078,
+   "top": 315,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3561.wcnf",
+   "cost": 856376,
+   "seconds": 5.102849006652832,
+   "top": 17841,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3654.wcnf",
+   "cost": 15276,
+   "seconds": 5.092492580413818,
+   "top": 1273,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3900.wcnf",
+   "cost": 1353,
+   "seconds": 5.094105958938599,
+   "top": 451,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__3970.wcnf",
+   "cost": 199208,
+   "seconds": 5.106718063354492,
+   "top": 6640,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4039.wcnf",
+   "cost": 7140,
+   "seconds": 5.1587793827056885,
+   "top": 793,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4170.wcnf",
+   "cost": 119346,
+   "seconds": 5.101535797119141,
+   "top": 5967,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4235.wcnf",
+   "cost": 7736,
+   "seconds": 5.054954528808594,
+   "top": 1105,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4256.wcnf",
+   "cost": 27798,
+   "seconds": 5.0898377895355225,
+   "top": 1853,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4369.wcnf",
+   "cost": 23763,
+   "seconds": 5.0899717807769775,
+   "top": 1485,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__456.wcnf",
+   "cost": 18105,
+   "seconds": 5.112054109573364,
+   "top": 1207,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4581.wcnf",
+   "cost": 41900,
+   "seconds": 5.1035449504852295,
+   "top": 2205,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4637.wcnf",
+   "cost": 24602,
+   "seconds": 5.0972511768341064,
+   "top": 2050,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4775.wcnf",
+   "cost": 655084,
+   "seconds": 5.167766809463501,
+   "top": 16377,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4819.wcnf",
+   "cost": 1197,
+   "seconds": 5.100509166717529,
+   "top": 171,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4866.wcnf",
+   "cost": 195032,
+   "seconds": 5.110018968582153,
+   "top": 7223,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4897.wcnf",
+   "cost": 3393,
+   "seconds": 5.0906593799591064,
+   "top": 377,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__4949.wcnf",
+   "cost": 16595,
+   "seconds": 5.101067304611206,
+   "top": 1037,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__509.wcnf",
+   "cost": 7208,
+   "seconds": 5.103865146636963,
+   "top": 901,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__5302.wcnf",
+   "cost": 6242,
+   "seconds": 5.100841760635376,
+   "top": 520,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__5501.wcnf",
+   "cost": 2800,
+   "seconds": 5.098575115203857,
+   "top": 560,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__557.wcnf",
+   "cost": 4621,
+   "seconds": 5.099025726318359,
+   "top": 660,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__5600.wcnf",
+   "cost": 348,
+   "seconds": 5.0869221687316895,
+   "top": 174,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__580.wcnf",
+   "cost": 40,
+   "seconds": 5.084515571594238,
+   "top": 40,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__5833.wcnf",
+   "cost": 108506,
+   "seconds": 5.117592096328735,
+   "top": 5425,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__589.wcnf",
+   "cost": 462,
+   "seconds": 5.094778537750244,
+   "top": 154,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__5921.wcnf",
+   "cost": 12675,
+   "seconds": 5.097423076629639,
+   "top": 845,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6299.wcnf",
+   "cost": 2387,
+   "seconds": 5.056128025054932,
+   "top": 341,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6378.wcnf",
+   "cost": 1050,
+   "seconds": 5.0674049854278564,
+   "top": 175,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6400.wcnf",
+   "cost": 16595,
+   "seconds": 5.135120153427124,
+   "top": 1037,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6532.wcnf",
+   "cost": 881,
+   "seconds": 5.1077728271484375,
+   "top": 176,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6545.wcnf",
+   "cost": 108507,
+   "seconds": 5.0923850536346436,
+   "top": 4521,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6836.wcnf",
+   "cost": 69262,
+   "seconds": 5.105442523956299,
+   "top": 3645,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6971.wcnf",
+   "cost": 1428,
+   "seconds": 5.108186483383179,
+   "top": 238,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__6995.wcnf",
+   "cost": 14594,
+   "seconds": 5.107183218002319,
+   "top": 1216,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7119.wcnf",
+   "cost": 36380,
+   "seconds": 5.088651418685913,
+   "top": 2425,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__720.wcnf",
+   "cost": 2332,
+   "seconds": 5.091503620147705,
+   "top": 333,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7236.wcnf",
+   "cost": 5576,
+   "seconds": 5.100574731826782,
+   "top": 697,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__74.wcnf",
+   "cost": 22520,
+   "seconds": 5.097582578659058,
+   "top": 2047,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7562.wcnf",
+   "cost": 4093,
+   "seconds": 5.088193655014038,
+   "top": 341,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7573.wcnf",
+   "cost": 322087,
+   "seconds": 5.113142251968384,
+   "top": 10065,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7606.wcnf",
+   "cost": 41333,
+   "seconds": 5.125105857849121,
+   "top": 2583,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7617.wcnf",
+   "cost": 31186,
+   "seconds": 5.109096527099609,
+   "top": 2835,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7716.wcnf",
+   "cost": 107793,
+   "seconds": 5.126217603683472,
+   "top": 3717,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7742.wcnf",
+   "cost": 56705,
+   "seconds": 5.085824251174927,
+   "top": 2835,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7807.wcnf",
+   "cost": 5512,
+   "seconds": 5.096238851547241,
+   "top": 689,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7815.wcnf",
+   "cost": 99044,
+   "seconds": 5.105150938034058,
+   "top": 3537,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7973.wcnf",
+   "cost": 113839,
+   "seconds": 5.082962512969971,
+   "top": 4743,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__7985.wcnf",
+   "cost": 58725,
+   "seconds": 5.097435474395752,
+   "top": 2553,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8040.wcnf",
+   "cost": 33578,
+   "seconds": 5.0946595668792725,
+   "top": 1767,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__807.wcnf",
+   "cost": 96796,
+   "seconds": 5.094982147216797,
+   "top": 4033,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8130.wcnf",
+   "cost": 192,
+   "seconds": 5.086571216583252,
+   "top": 96,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8136.wcnf",
+   "cost": 43352,
+   "seconds": 5.098918199539185,
+   "top": 2709,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__82.wcnf",
+   "cost": 5735,
+   "seconds": 5.114884614944458,
+   "top": 637,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8267.wcnf",
+   "cost": 2331,
+   "seconds": 5.108698844909668,
+   "top": 333,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8468.wcnf",
+   "cost": 67742,
+   "seconds": 5.104114770889282,
+   "top": 3565,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8514.wcnf",
+   "cost": 6681,
+   "seconds": 5.077828645706177,
+   "top": 742,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8578.wcnf",
+   "cost": 33456,
+   "seconds": 5.104249954223633,
+   "top": 2091,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8631.wcnf",
+   "cost": 50579,
+   "seconds": 5.108510732650757,
+   "top": 3161,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8661.wcnf",
+   "cost": 469,
+   "seconds": 5.093587398529053,
+   "top": 147,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8744.wcnf",
+   "cost": 30580,
+   "seconds": 5.087893486022949,
+   "top": 2184,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8751.wcnf",
+   "cost": 0,
+   "seconds": 0.08136105537414551,
+   "top": 40,
+   "hard_ok": true
+  },
+  {
+   "file": "SymmCD_CHGNet__8922.wcnf",
+   "cost": 23766,
+   "seconds": 5.094329833984375,
+   "top": 1584,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__8980.wcnf",
+   "cost": 3681,
+   "seconds": 5.093092441558838,
+   "top": 460,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9105.wcnf",
+   "cost": 3940356,
+   "seconds": 5.110028505325317,
+   "top": 46909,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9106.wcnf",
+   "cost": 253803,
+   "seconds": 5.110478162765503,
+   "top": 6345,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9146.wcnf",
+   "cost": 47379,
+   "seconds": 5.107501268386841,
+   "top": 2632,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9208.wcnf",
+   "cost": 36858,
+   "seconds": 5.09853982925415,
+   "top": 2457,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9231.wcnf",
+   "cost": 4721,
+   "seconds": 5.103985786437988,
+   "top": 590,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9292.wcnf",
+   "cost": 18943,
+   "seconds": 5.071125507354736,
+   "top": 1722,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__969.wcnf",
+   "cost": 11475,
+   "seconds": 5.063510179519653,
+   "top": 765,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__998.wcnf",
+   "cost": 3510,
+   "seconds": 5.087072134017944,
+   "top": 351,
+   "hard_ok": false
+  },
+  {
+   "file": "SymmCD_CHGNet__9990.wcnf",
+   "cost": 93007,
+   "seconds": 5.094618797302246,
+   "top": 3875,
+   "hard_ok": false
+  }
+ ]
+}

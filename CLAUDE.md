@@ -128,6 +128,13 @@ As of 2026-12-23:
   - OxiGen's training-time arm was an exact structured likelihood, not a penalty loss, with no training-only arm and one global rule, so it is a weaker threat to direction B than REPORT.md said.
   - Szymanski & Bartel: random prototypes match generators only on the strict on-hull rate.
 
+**C0 done (measured).**
+- SGAT, trained with the authors' settings on 560 materials repair instances, finds **0 feasible** assignments on 240 held-out instances, judged by exact 0/1 scoring of every candidate LS-SGAT visits (median 6 broken hard clauses).
+- On the fcc decoration instances it breaks 12 / 51 / 125 hard clauses at 32 / 108 / 256 sites; CP-SAT is feasible and near-optimal.
+- Cause: hard clauses (one species per site, fixed composition) are only heavy weights for SGAT, which is the authors' stated limitation.
+- Agent-reported: the authors' MaxSAT Evaluation 2026 entry, SGAT-NuWLS-c, uses SGAT only to guide a classical solver that handles feasibility.
+- A first, mis-configured C0 run (hidden size 1, no normalisation) is kept as `results/c0/*_misconfigured_model1.json`.
+
 ## Next steps
 
 1. **Waiting for the user**: which direction (`REPORT.md` section 4). The recommendation is A, then A1: repair rule-breaking generated samples with a weighted partial MaxSAT over decorations (fixed lattice, hard composition and charge clauses, soft model and rule clauses), relax with CHGNet, and compare the metastable share. Pre-register in `notes/PREREG.md` before running.

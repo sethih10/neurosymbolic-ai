@@ -1,0 +1,28 @@
+{
+ "set": "m1",
+ "model_id": "1",
+ "timeout_s": 120.0,
+ "results": [
+  {
+   "file": "fcc_108.wcnf",
+   "cost": 172509,
+   "seconds": 120.20803380012512,
+   "top": 3241,
+   "hard_ok": false
+  },
+  {
+   "file": "fcc_256.wcnf",
+   "cost": 977101,
+   "seconds": 120.27111554145813,
+   "top": 7681,
+   "hard_ok": false
+  },
+  {
+   "file": "fcc_32.wcnf",
+   "cost": 13138,
+   "seconds": 120.17943978309631,
+   "top": 865,
+   "hard_ok": false
+  }
+ ]
+}

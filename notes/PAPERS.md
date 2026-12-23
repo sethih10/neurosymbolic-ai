@@ -26,6 +26,12 @@ What it does (all **checked**):
   - On ROAD-Waymo-R a large gamma backfires: gamma = 2 gives 45% violations with YOLOv8n.
   - Adaptive selection always lowers violations compared with no rule loss, but usually costs some accuracy (Table 4a).
 - **Stated limits** (p. 10): one domain only; better bandit scores and other lambda schedules are left for future work. Other domains "remain to be explored".
+- **Weak points found by a reading agent** (agent-reported, 2026-12-23; not yet checked by me):
+  - Theorem 1's bound cannot hold as stated: forced exploration with probability beta gives E[N_T] >= beta*n/K, which grows linearly in n.
+  - The rewards are not stationary: losses fall during training.
+  - In the code, an arm's reward compares its loss with its *own last use*, possibly many batches earlier, so it mostly credits general training progress.
+  - Loss scales differ between t-norms, so relative drops favour some t-norms.
+  - The code's MaxSAT repair weights are p and 1-p, not log-odds, so the repair is not a most-likely-assignment decode.
 
 What transfers to materials, and what does not (my reading, **open** until tested):
 - It needs a network whose outputs are **probabilities of discrete statements**. In materials generators these are, for example, the element on each site, the Wyckoff letter, or "atoms i and j are close".
@@ -43,14 +49,14 @@ What it does (all **checked**):
 - **Graph** (p. 4): a bipartite variable-clause graph. Edge features encode polarity, clause length (1/|N+|, 1/|N-|) and normalised clause weight.
 - **T-norm layer** (p. 5): clause value `v(C) = 1 - T(negated literal values)`, a fuzzy OR, with the Gödel, product or Łukasiewicz t-norm. Loss = `sum_k w_k (1 - v(C_k))^2 / sum_k w_k`. It is **unsupervised**: no solved instances are needed.
 - **SGAT layer** (pp. 5-6): each unsatisfied clause asks each of its variables to move by (1 - v(C)) towards satisfying it. Attention decides which requests each variable follows. Outputs stay in [0, 1] without activation functions; heads are averaged; a sigmoid "normalisation" layer spreads the values. One block is about one step of greedy, parallel local search, and the attention is the learned heuristic.
-- **Theory** (p. 6): a 1/2-approximation for unweighted Max-EkSAT with a fixed architecture (proof in Appendix E, which is not in this PDF).
+- **Theory** (p. 6): a 1/2-approximation for unweighted Max-EkSAT with a fixed architecture (proof in Appendix E, p. 27 of this PDF).
 - **LS-GNN solver** (Alg. 1, p. 7): start from random values and keep training the network on *this* instance to lower the loss. Keep the best assignment seen; when progress stops, re-randomise a random subset of variables.
 - **Results**:
   - SGAT learns from real MaxSAT Evaluation instances, where NeuroSAT and GGNN fail (Fig. 4, p. 8).
   - The t-norm layer is what makes training stable. Gödel and product beat Łukasiewicz, whose gradients vanish (Fig. 5, p. 9).
   - LS-SGAT beats the other continuous solvers (Mixing method, MIXSAT, FourierSAT) on MaxSAT Evaluations 2020-2024. Its average incomplete score is +0.055 (unweighted) and +0.09 (weighted) above the second best (Table 1, p. 10).
-  - SGAT outputs used as *starting assignments* help state-of-the-art incomplete solvers (p. 10; details in Appendix C, not in this PDF).
-- **Stated limits** (p. 10): no hard clauses yet (partial MaxSAT), which is "known to be difficult for Neural Networks"; no optimality guarantee. The limitations appendix (F) is in the supplement, not in this PDF.
+  - SGAT outputs used as *starting assignments* help state-of-the-art incomplete solvers (p. 10; Appendix C, p. 23).
+- **Stated limits** (p. 10): no hard clauses yet (partial MaxSAT), which is "known to be difficult for Neural Networks"; no optimality guarantee. Appendix F (p. 28) adds: hard clauses are an 'open challenge, particularly due to the soft nature of our t-norm-based loss formulation'; performance depends on training-set diversity; the theory covers only unweighted, non-partial MaxSAT. (Corrected 2026-12-23: an earlier version of this note wrongly said Appendices C, E and F were not in the PDF.)
 - **Stated future work** (p. 10): partial MaxSAT; using SGAT in place of the MaxSAT solver inside neurosymbolic systems such as ROAD-R, so the whole system can be trained end to end.
 
 What transfers to materials (my reading, **open** until tested):

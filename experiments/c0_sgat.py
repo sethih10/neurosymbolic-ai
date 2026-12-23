@@ -6,7 +6,8 @@ and calls it. Stages:
             clauses at weight top = 1 + total soft weight (SGAT's parser has no notion of hard clauses; it would
             read 'h' as weight 1.0 -- checked in src/utils/data.py, _parse_wcnf_lines).
   dataset : 70/30 split of A1 instances by crystal (seed 0) -> lists of PyG Data built by SGATData (torch.save).
-  train   : the authors' src/main.py (6 layers, 2 heads, Godel t-norm, Adam lr 2e-3, batch 4: the paper's sec. 5.1).
+  train   : the authors' src/main.py with their experiment1-2.sh settings (6 layers, 2 heads, hidden 4, Godel,
+            Adam lr 2e-3, batch 4, trans-prob 1, edge dim 4, normalization); fewer epochs.
   solve   : the authors' LSGNNSolver (LS-SGAT) per instance with a time limit; cost < top means every hard clause
             holds. Compared with the exact optimum (A1, from results/a1/repairs.jsonl) or CP-SAT best/bound (M1).
 Usage: python experiments/c0_sgat.py <stage> [options]   (not -I: the authors' modules import each other)
@@ -101,8 +102,10 @@ def stage_train(a):
     os.makedirs(plots, exist_ok=True)
     before = set(os.listdir(plots))
     cmd = [sys.executable, "main.py", "--dataset-train", os.path.join(C0, "train.pt"), "--dataset-test", os.path.join(C0, "test.pt"),
-           "--epochs", str(a.epochs), "--layers", "6", "--heads", "2", "--t-norm", "godel", "--optimizer", "Adam",
-           "--lr", "0.002", "--batch-size", "4", "--output-epochs", "10", "--dir", plots]
+           "--epochs", str(a.epochs), "--layers", "6", "--heads", "2", "--hidden", "4", "--t-norm", "godel",
+           "--optimizer", "Adam", "--lr", "0.002", "--batch-size", "4", "--output-epochs", "10",
+           "--trans-prob", "1", "--edge_dimension", "4", "--normalization", "--dir", plots]
+    # = the authors' script/experiments/experiment1-2.sh settings, except the number of epochs
     if a.cuda:
         cmd += ["--cuda", a.cuda]
     t = time.time()
@@ -125,6 +128,68 @@ def _solve_one(args):
         solver = LSGNNSolver(model_dir=model_dir, model_id=model_id, device=torch.device(device))
         cost = solver.solve(path, timeout)
     return {"file": os.path.basename(path), "cost": int(cost), "seconds": time.time() - t}
+
+
+def _load_exact(path):
+    import numpy as np
+    nv, hard, soft = read_wcnf_any(path)
+    clauses = [(c, None) for c in hard] + [(c, w) for w, c in soft]
+    lits = np.array([l for c, _ in clauses for l in c])
+    cid = np.array([k for k, (c, _) in enumerate(clauses) for _ in c])
+    is_hard = np.array([w is None for _, w in clauses])
+    w = np.array([0 if w is None else w for _, w in clauses], dtype=float)
+    return nv, lits, cid, is_hard, w
+
+
+def _exact_cost(vals01, nv, lits, cid, is_hard, w):
+    import numpy as np
+    truth = vals01[np.abs(lits) - 1] == (lits > 0)
+    sat = np.zeros(len(is_hard), dtype=bool)
+    np.logical_or.at(sat, cid, truth)
+    return int((~sat & is_hard).sum()), int(w[~sat].sum())
+
+
+def _solve_exact_one(args):
+    """LS-SGAT as published, but every candidate it visits is rounded to 0/1 and scored exactly; keep the best
+    (fewest hard violations, then lowest soft cost). Generous to SGAT: it is credited with any point on its path."""
+    path, model_dir, model_id, timeout, device = args
+    sys.path.insert(0, SGAT_SRC)
+    import contextlib, io, numpy as np, torch
+    from solver.gnn_solver import LSGNNSolver
+    torch.manual_seed(1)
+    ex = _load_exact(path)
+    best = {"hard_viol": 10**9, "soft_cost": 10**18, "n_candidates": 0}
+
+    class Capture(LSGNNSolver):
+        def _update_best(self, current_best, candidate_cost, candidate_values, epoch, n_clauses):
+            v = candidate_values.detach().cpu().numpy().reshape(-1)[: ex[0]]
+            hv, sc = _exact_cost(v >= 0.5, *ex)
+            best["n_candidates"] += 1
+            if (hv, sc) < (best["hard_viol"], best["soft_cost"]):
+                best.update({"hard_viol": hv, "soft_cost": sc})
+            return super()._update_best(current_best, candidate_cost, candidate_values, epoch, n_clauses)
+
+    t = time.time()
+    with contextlib.redirect_stdout(io.StringIO()):
+        solver = Capture(model_dir=model_dir, model_id=model_id, device=torch.device(device))
+        fuzzy = solver.solve(path, timeout)
+    return {"file": os.path.basename(path), "fuzzy_cost": int(fuzzy), **best, "seconds": time.time() - t}
+
+
+def stage_exact(a):
+    import multiprocessing as mp
+    plots = os.path.join(C0, "plots")
+    if a.set == "a1":
+        files = [os.path.join(C0, "a1", f) for f in json.load(open(os.path.join(C0, "split.json")))["test"]]
+    else:
+        files = sorted(glob.glob(os.path.join(C0, "m1", "*.wcnf")))
+    out = []
+    with mp.get_context("spawn").Pool(a.workers) as pool:
+        for r in pool.imap(_solve_exact_one, [(f, plots, a.model_id, a.timeout, a.device) for f in files]):
+            out.append(r)
+            print(json.dumps(r), flush=True)
+    json.dump({"set": a.set, "model_id": a.model_id, "timeout_s": a.timeout, "results": out},
+              open(os.path.join(ROOT, "results", "c0", f"sgat_exact_{a.set}.json"), "w"), indent=1)
 
 
 def stage_solve(a):
@@ -150,7 +215,7 @@ def stage_solve(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["convert", "dataset", "train", "solve"])
+    ap.add_argument("stage", choices=["convert", "dataset", "train", "solve", "exact"])
     ap.add_argument("--epochs", type=int, default=100)
     ap.add_argument("--cuda", default=None)
     ap.add_argument("--set", choices=["a1", "m1"], default="a1")
@@ -160,7 +225,8 @@ def main():
     ap.add_argument("--model-id", default=None)
     a = ap.parse_args()
     os.makedirs(os.path.join(ROOT, "results", "c0"), exist_ok=True)
-    {"convert": stage_convert, "dataset": stage_dataset, "train": stage_train, "solve": stage_solve}[a.stage](a)
+    {"convert": stage_convert, "dataset": stage_dataset, "train": stage_train, "solve": stage_solve,
+     "exact": stage_exact}[a.stage](a)
 
 
 if __name__ == "__main__":
