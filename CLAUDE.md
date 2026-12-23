@@ -135,8 +135,23 @@ As of 2026-12-23:
 - Agent-reported: the authors' MaxSAT Evaluation 2026 entry, SGAT-NuWLS-c, uses SGAT only to guide a classical solver that handles feasibility.
 - A first, mis-configured C0 run (hidden size 1, no normalisation) is kept as `results/c0/*_misconfigured_model1.json`.
 
+**A1 done (measured).**
+- Exact MaxSAT minimal-change repair of 532 repairable rule-breaking generated crystals gives a pooled median ΔE of +0.004 eV/atom after MACE relaxation: "symptom, not lever" by the pre-registered rule.
+- Repair beats random re-decoration (p = 1e-5).
+- It helps Wyckoff-first models (−0.025) and harms diffusion models (+0.022). Oxides and halides gain slightly.
+- The CHGNet cross-check agrees (93% sign agreement).
+
+**Research done.** 395 verified works in `refs/REFERENCES.md`. Nobody has used a t-norm loss or MaxSAT repair/decoding for crystal generation (keyword, citation-graph and Japanese searches).
+
+**`REPORT.md` v2 is written**: ranked directions, corrections to v1, my opinion.
+
 ## Next steps
 
-1. **Waiting for the user**: which direction (`REPORT.md` section 4). The recommendation is A, then A1: repair rule-breaking generated samples with a weighted partial MaxSAT over decorations (fixed lattice, hard composition and charge clauses, soft model and rule clauses), relax with CHGNet, and compare the metastable share. Pre-register in `notes/PREREG.md` before running.
-2. Open checks: the M0c link within anion families and on the DFT subsets; the molecular neurosymbolic search, which was stopped twice by safeguards (another model or session may be needed).
-3. Do not start training runs (direction B) without asking.
+1. **Waiting for the user** to choose from `REPORT.md` section 5.
+   - Rank 1: rate-matched, family-conditioned rule terms during generation (needs GPU training; ask first).
+   - Rank 2: exact rule-aware decoding with generator log-probabilities (training-free).
+2. Open checks:
+   - rule base rates on an experimental subset of MP;
+   - a DFT spot check of A1;
+   - the molecular neurosymbolic search (safeguards stopped it twice).
+3. Do not start training runs without asking. Ask before sharing the A1 WCNF instances (derived from unlicensed figshare data).

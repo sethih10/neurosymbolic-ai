@@ -1,109 +1,112 @@
-# Can MOD-ECL and SGAT help materials generation? Report, 2026-12-23
+# Can MOD-ECL and SGAT help materials generation? Report v2, 2026-12-23
 
-Labels: **checked** = read in the paper or verified in an API record; **agent-reported** = a search agent's summary, with the identifier verified but the text not read by me; **measured** = our analysis; **open** = not known.
-Details are in `notes/PAPERS.md`, `notes/PREREG.md` (M0, M0b, M0c), `notes/LOG.md` (M1) and `refs/REFERENCES.md` (257 verified works).
+**Labels.**
+- **measured**: our analysis;
+- **checked**: read in the source, or verified in an API record;
+- **agent-reported**: a research agent read the source; the identifier is verified, the text not by me;
+- **open**: not known.
+
+**Sources.** Details are in `notes/PREREG.md` (M0-M0d, A1, C0, with predictions and deviations), `notes/PAPERS.md`, `notes/LOG.md` and `refs/REFERENCES.md` (395 verified works). v1 of this report is commit 812941b.
 
 ## Short answer
 
-- **Yes, in a specific form.** The two papers fit materials generation the way they fit ROAD-R:
-  - P1 (rule loss) trains the generator;
-  - P2 (MaxSAT) repairs or decodes its output under rules.
-- **The rules must be weighted, or conditioned on chemistry.** On real crystals they are not hard requirements (measured).
-- **Generators break these rules much more often than real crystals do, and rule-breakers are less stable** (measured). So there is real room for improvement.
-- **Nobody has used MOD-ECL or SGAT in materials or chemistry** (agent-reported, forward citations checked). But each part of every idea below exists somewhere. The closest work is **OxiGen** (arXiv:2610.08296, from the ROAD-R authors' group): an exact charge-neutrality layer for crystal generation.
+1. **Nobody has used these ideas for crystal generation.** I checked by keyword search, by the citation graphs of 26 seed papers (about 2,200 citing works) and by Japanese sources (J-STAGE, KAKEN, CiNii, JST reports) (agent-reported).
+   - MOD-ECL has 2-3 citing works and SGAT 4-6; none is in materials.
+   - Nobody trains a crystal generator with a t-norm rule loss.
+   - Nobody repairs or decodes generated crystals with MaxSAT.
+   - Each building block does exist separately (section 3).
+2. **The signal is real.** Generated crystals that break simple ionic rules are much less often stable *by DFT* (measured, about 10,000 MatterGen and MiAD samples):
 
-## 1. What the two papers do (checked)
+   | | Obey the rules | Break them |
+   |---|---|---|
+   | MatterGen, ionic crystals | 50% metastable | 24% |
+   | MiAD, ionic crystals | 80% | 52% |
+   | MatterGen, oxides only | 43% | 9% |
 
-- **P1, MOD-ECL**:
-  - Propositional clauses over a network's label probabilities become a loss: `L = L_task + lambda * mean T(violated clause)`.
-  - Twelve t-norms. The t-norm is picked during training by an epsilon-greedy bandit; lambda grows each epoch after a warm-up.
-  - On driving data, violations fall from about 40% to below 1%, for a cost of 3-6 mAP points.
-  - The choice of t-norm matters a lot.
-- **P2, SGAT**:
-  - A graph-attention network over the variable-clause graph that acts as learned, parallel greedy local search for **weighted MaxSAT**. Unsupervised, with tiny models.
-  - Best among continuous MaxSAT solvers on MaxSAT Evaluations 2020-2024, and useful as a starting point for strong solvers.
-  - **Hard clauses are not supported yet**; the authors list partial MaxSAT as future work.
-- **Together**: ROAD-R used both a constrained loss and a constrained output (a MaxSAT repair). P1 improves the first; P2 offers a learned, differentiable second.
+3. **The two methods do not work "as is".**
+   - **SGAT (P2) fails on materials problems** (measured, C0). Trained with the authors' settings on our instances, it finds no feasible solution on 240 held-out repair problems or 3 decoration problems: one species per site and a fixed composition are hard constraints, which SGAT does not support. Exact solvers (RC2, CP-SAT) solve the repair problems in milliseconds.
+   - **Repairing finished crystals with rules does not help on average** (measured, A1). Re-decorating 532 rule-breaking generated crystals with an exact MaxSAT repair gives a pooled median energy change of +0.004 eV/atom after relaxation. It *helps* Wyckoff-first generators (SymmCD, CrystalFormer: −0.025) and *harms* diffusion models (DiffCSP, MatterGen: +0.022). A second potential (CHGNet) agrees.
+4. **My view.** The useful transfer is P1's *idea*, rules during training or sampling, but not its machinery:
+   - rule targets should match the rate in real data per chemical family, not zero violations;
+   - rules should act during generation, not on the final crystal;
+   - they should be aimed at generators that break them far more often than real crystals do.
 
-## 2. Has someone already done this? (agent-reported, identifiers verified)
+   P2 is useful for materials only with exact solvers, or after SGAT gains hard constraints (which its authors now plan). Section 5 has the ranked plan.
 
-- **Direct reuse of MOD-ECL or SGAT**: none found. MOD-ECL has 2 citing works and SGAT 4; none is in chemistry or materials. The code repositories have no forks.
-- **Close work in materials**:
-  - **OxiGen** (2610.08296): a constraint layer on a MatterGen-style generator; 100% charge neutrality; S.U.N. 26.4% vs 24.5%. *It found that also enforcing the rule as a training loss gave no consistent gain over enforcing it at sampling.*
-  - **Mastej et al.** (2607.17910): a chemical-validity reward for reinforcement learning. A binary validity reward saturates (0.83 to 0.94) while stability stays flat; a graded reward helps.
-  - **PRIS** (2609.01209): data-derived plausibility laws for inorganic structures, held by 82-99% of experimental structures.
-  - **GNT-CSP** (2604.23921): a GNN used as the solver for ion placement in crystal structure prediction.
-  - **Huang et al.** (PRB 2016): cluster-expansion ground states as MaxSAT.
-  - **Ichikawa et al.** (2609.10310): cluster-expansion optimisation up to 2048 atoms by simulated bifurcation.
-  - **Deep Reasoning Networks** (Nature Machine Intelligence 2021): logic rules inside a network, for X-ray phase mapping.
-- **Close work in molecules and graphs**: semantic-loss GANs, NSGGM (neural proposals plus Max-SMT), SensDiff (rule energies in diffusion), neurosymbolic diffusion.
-- **Not found anywhere**:
-  - a t-norm clause loss on a crystal generator;
-  - a weighted partial MaxSAT decode or repair of generated crystals;
-  - a GNN or differentiable MaxSAT solver for crystal decoration or ordering;
-  - ILP or LFIT rule learning on inorganic crystals.
-- **Gap in the search**: the systematic search of *molecular* neurosymbolic generation was stopped twice by Anthropic safeguards. Molecules are covered only by the broad prior-art search.
+## 1. What we tried and what happened
 
-## 3. What we measured
+| Test | What | Result | Verdict vs prediction |
+|---|---|---|---|
+| **M0** | How often do 45,229 real MP-20 crystals obey charge balance and three local ionic rules? | 90.6%; 96-98%. Near-hard only for oxides (99.3%) and halides | Rules are soft overall |
+| **M0b** | Do 7 generators break them more often? | 1.6-2.1x (charge), 1.3-8.5x (local); also within families and after relaxation | Room for improvement in every model |
+| **M0c** | CHGNet E_hull of rule-breakers (4 models) | Strong gap for SymmCD and CrystalFormer; weak for DiffCSP | Held (3 of 4) |
+| **M0d** | **DFT** E_hull, MatterGen and MiAD, about 10,000 each | Gap of 27-28 points, p = 1e-27 | Held |
+| **A1** | Exact MaxSAT repair of 800 rule-breakers (fixed lattice, positions and composition), then MACE relaxation; controls: random re-decoration of the same size, lowest-Ewald decoration | Fully repairable 32.5%. Pooled median ΔE +0.004 eV/atom (repair is a symptom, not a lever). Repair beats random by 0.008 (p = 1e-5). Ewald no better | Mostly failed (my predictions were too optimistic) |
+| **C0** | The authors' SGAT, trained on 560 of our instances and tested on 240, plus fcc ordering at 32-256 sites | 0 feasible of 240 (exact scoring of every candidate); 12-125 broken composition clauses on fcc | (a) failed, (b) held |
+| **M1** | When does exact solving get hard? (fcc ordering) | CP-SAT optimal at 32 sites in 1.3 s; no proof at 108 or 256 sites in 120 s | — |
 
-- **M0: how often real crystals obey candidate rules (MP-20, 45,229 crystals).**
+**Lessons from A1**:
+- Most rule violations cannot be fixed by swapping atoms on a fixed skeleton; the geometry itself is wrong.
+- Where swapping helps, it is in generators that break rules about 8x more often than real crystals, and in near-hard families.
+- The minimal-change repair raises the Ewald energy more often than it lowers it, so the rules and electrostatics disagree.
 
-  | Rule | Share obeying it |
-  |---|---|
-  | No atoms closer than 0.5 Å | 100% |
-  | Charge balance (SMACT) | 90.6% |
-  | L1, no anion-anion bond (ionic crystals) | 96.1% |
-  | L2, cation's nearest atom is an anion | 98.2% |
-  | L3, anion's nearest atom is a cation | 96.7% |
+## 2. Corrections to v1 (found by full-text reading, checked against the sources by agents)
 
-  - **By anion family**: the local rules hold for 99.3% of oxides but only 88.6% of chalcogenides and 76% of pnictides (polyanions are real chemistry).
-  - So rules are near-hard only *within* families. Across all chemistry they must be weighted.
-- **M0b: generators vs real crystals** (7 models trained on MP-20, raw samples from Kazeev et al.'s figshare record).
-  - Charge balance is broken 1.6-2.1x as often as in real crystals.
-  - The local rules are broken 1.3-2.6x as often (DiffCSP, DiffCSP++, MatterGen, MiAD, WyFormer) and 7.5-8.5x (SymmCD, CrystalFormer).
-  - The excess is **not** a composition-mix effect. Among oxides, real crystals break the local rules 0.8% of the time; DiffCSP and MatterGen 3.8%, DiffCSP++ 6.1%.
-  - It survives CHGNet relaxation.
-- **M0c: are rule-breakers less stable?** (relaxed samples, CHGNet E_hull)
+- **OxiGen is a weaker argument against training-time rules than v1 said.** Its "training-time" arm is an exact structured likelihood, not a penalty loss. There is no training-only arm, and only one global rule (charge). It says nothing about t-norm losses or local rules.
+- **Szymanski & Bartel.** Random charge-balanced prototypes match generators only on the strict on-hull rate (1.4% vs 1.8-3.0%). Within 100 meV/atom they are clearly worse.
+- **Liu et al. 2611.15091** is a single big-M loss, not "hard clauses first", and does not guarantee feasibility.
+- **M1's threshold depends on symmetry and interaction density, not raw size.** With symmetry imposed, Gurobi proves optima up to 124 unique positions (Gusev et al.).
+- **SGAT appendices** C, E and F are in the proceedings PDF (my note said they were not).
+- **My first C0 run did not use the paper's model** (hidden size 1, no normalisation). The rerun with the authors' settings is the one reported above.
+- **MOD-ECL (agent-reported, reader-inferred).** Its regret bound cannot hold as stated (forced exploration makes selections grow linearly), and its bandit reward is confounded by training progress.
 
-  | Model | Metastable, obeys L1-L3 | Metastable, breaks L1-L3 |
-  |---|---|---|
-  | SymmCD | 55% | 26% |
-  | CrystalFormer | 63% | 36% |
-  | DiffCSP | 70% | 59% |
-  | DiffCSP++ | 57% | 52% |
+## 3. Has it been done? Closest work (checked identifiers; content agent-reported)
 
-  - SymmCD and CrystalFormer gaps are highly significant; DiffCSP and DiffCSP++ are not significant at n of about 300.
-  - This is correlation only. Whether *enforcing* the rules raises S.U.N. is **open**.
-- **M1: when does exact MaxSAT get hard?** (frustrated fcc decoration at fixed composition)
-  - CP-SAT proves the optimum for 32 sites in 1.3 s.
-  - At 108 and 256 sites it gives no proof within 120 s.
-  - RC2 already fails at 32 sites, so the choice of solver matters.
-  - So at MP-20 sizes exact solvers suffice. A learned solver (SGAT) is relevant only for supercells of about 100 sites or more (ordering, cluster expansion), against strong baselines.
+| Idea | Closest work | What is still missing |
+|---|---|---|
+| Rules as a training loss on crystal generators (P1) | None with t-norm or semantic losses. Rules enter generators through construction (Wyckoff tokens), sampling (OxiGen's charge layer 2610.08296, guidance, filters) or RL rewards (Mastej 2607.17910, ANCHOR, CrystalReasoner) | A soft, rate-matched rule term during training |
+| MaxSAT or solver repair / decoding of generated crystals (P2 role) | ALM 2606.21395 (Hungarian assignment to fix composition only); IILS 2611.39316 (re-decoration from the generator's own states); NextCrystal 2602.17176 (beam search for Wyckoff assignments) | Rule-aware exact decoding with the generator's probabilities |
+| Learned MaxSAT solvers for materials | GNT-CSP 2604.23921 (GNN with Sinkhorn feasibility); Ichikawa 2609.10310 (simulated bifurcation, 2,048 atoms); Huang 2016 (exact MaxSAT for cluster expansions) | A learned solver that respects hard constraints |
+| The authors' own next steps | SGAT-NuWLS-c in MaxSAT Evaluation 2026 (Zenodo 10.5281/zenodo.21358014: SGAT guides a classical solver that handles hard clauses); Moriyama's JSPS project KAKEN 26KJ1228 (hard constraints, learning constraints from data); NDProp (IJCAI 2026) | No materials application |
+| Theory of where to put soft rules | Wang et al. 2307.03886; Nishino et al. ICML 2024 (Nishino is a co-researcher in Sugiyama's CREST project with Inoue); posterior regularisation (Ganchev 2010) | Not applied to crystals |
 
-## 4. Candidate directions, ranked
+**Counter-evidence to keep in mind** (agent-reported):
+- **ANCHOR.** RL with a charge-neutrality gate raised validity from 47% to 97% but not stability; uniqueness fell from 99% to 41% (memorisation).
+- **Composition, not decoration, is the main lever** (ANCHOR: structure model at fixed composition moves S.U.N. by 1 point or less; compositions move it by 32-36 points).
+- **Rules used as optimisation targets get gamed**: all-metal drift, low-density "gas" structures.
+- **MACE misranks orderings** about 12 meV/atom apart (FP-DeErr). Our A1 conclusion survived a CHGNet check, but DFT was not run.
 
-| # | Direction | Uses | Prior art (verdict) | Feasibility | Case against |
+## 4. What I think
+
+- **The papers' methods do not transfer as they are; their ideas do, in a changed form.**
+  1. **MOD-ECL's machinery is built for hard rules, and ours are soft.** Its t-norm loss, bandit and ever-growing lambda assume the rules always hold in the data. Ours hold 76-99%, depending on chemical family. The literature found (Wang 2023; posterior and expectation constraints) says the principled version is a **rate-matched target per family**. Push the generator's violation rate towards the data's rate, for example by dual ascent on the gap, which stops pushing once matched. That replaces both the bandit and the lambda schedule.
+  2. **Repair after generation is the weakest place for rules.**
+     - A1 shows this for minimal-change repair.
+     - Agent-reported: neurosymbolic diffusion work shows end-only projection is worse than projection during sampling.
+     - In-the-loop use (rule terms on the predicted clean crystal during sampling or training) is untested for crystals.
+  3. **SGAT needs hard constraints before it can help materials.**
+     - Every materials decoration problem has them.
+     - At MP-20 sizes, exact solvers are instant anyway.
+     - The authors are working on hard constraints (KAKEN 26KJ1228; the SGAT-NuWLS-c hybrid). That is a collaboration opening: we can supply materials MaxSAT benchmarks that their method must eventually solve.
+- **Where the signal is strongest:**
+  - Wyckoff-first generators: about 30% of their ionic outputs break the rules, about 8x the data rate. Rule-breakers are about half as often stable, and repair helped there.
+  - Oxide and halide families, where the rules are near-hard.
+- **Simplest working use today** (measured, derived from M0d): drop rule-breakers as a filter. For MatterGen this raises the DFT-metastable share of ionic outputs from 46.5% to 50.4%, losing 7.4% of the metastable ones; for MiAD from 77.9% to 80.2%. It is useful, but modest.
+
+## 5. Ranked directions (revised)
+
+| Rank | Direction | Uses | Why | First test | Risk |
 |---|---|---|---|---|---|
-| **A** | **Weighted requirements plus a MaxSAT repair step for generated crystals.** Family-conditioned rule set with weights from base rates (I1). Weighted partial MaxSAT decode of a generator's site probabilities, with hard composition and charge clauses (I3). Tested on the public samples, scored by CHGNet/DFT stability, not violations. | P1's requirement format; P2's constrained output (exact solver first) | Partly done: OxiGen (charge only), PRIS (rules, no repair), NextCrystal | **High**: no training; all data are local; weeks | Exact sampling-time layers may already capture the gain. The repair might only move positions, not raise stability. |
-| **B** | **MOD-ECL-style rule loss on a generator** for the soft local rules OxiGen does not cover. Bandit reward = gap to the real-data violation rate, not the drop in t-norm loss (the MOD-ECL code's reward favours easy-to-shrink t-norms). Success = S.U.N., not violations. | P1 directly | Partly done: Mastej (RL reward), de Lambilly (guidance at sampling); no t-norm loss found | Medium: needs retraining (GPU) | OxiGen found a training loss adds nothing over enforcement at sampling, for neutrality. Validity metrics saturate; stability is the bottleneck. |
-| **C** | **SGAT with hard clauses on materials MaxSAT**: supercell ordering, cluster-expansion ground states, ion placement. A benchmark plus a method that advances P2 itself. | P2 directly | Partly done: Huang 2016, GNT-CSP, Ichikawa (simulated bifurcation), Liu 2611.15091 (hard-clause loss) | Medium: M1 shows where it is hard (100 sites or more) | Strong baselines (CP-SAT, annealing, simulated bifurcation) may win. It is far from "generation". |
-| D | MAP decoding of the info-geom pairwise site model as weighted MaxSAT, with perturb-and-MAP sampling (Sugiyama + Inoue, CREST JPMJCR22D3) | P2 | Core step done (Huang 2016) | High, small | Mostly engineering; novelty thin |
-| E | Learning family-conditional rules with ILP / LFIT | Inoue-group method | Partly: PRIS (LLM-found laws), SISSO | Medium | Hand-made rules (M0) may be enough |
+| 1 | **Rate-matched, family-conditioned rule terms during generation**: dual ascent per anion family; rule terms on the predicted clean crystal; weight rising as noise falls | P1's idea (replaces t-norm bandit and lambda schedule) | Rules strongly predict DFT instability (M0d); nobody has done it; theory favours rate-matching for soft rules | Fine-tune a released Wyckoff-first generator (CrystalFormer is Apache-2.0; SymmCD is MIT). Measure per-family S.U.N., uniqueness, novelty and MP-20 overlap | Gains may be small (ANCHOR, GEODE); memorisation; **needs GPU training: your call** |
+| 2 | **Exact rule-aware decoding in symmetry-aware generators**: replace NextCrystal's beam search, or the final species decode, with weighted partial MaxSAT using the generator's log-probabilities as soft clauses and composition, multiplicity and charge as hard | P2's role (constrained output), exact solver | Truly hard constraints; training-free; tests the likelihood-weighted repair that A1 could not | Run a released model's sampler, swap the decoder, compare S.U.N. | Needs per-site probabilities from the generator code |
+| 3 | **Rule filter or ranker** with calibrated per-family weights | Both, lightweight | Works now (+2 to +4 points of metastable share) | Report as a baseline in any paper | Small effect |
+| 4 | **Materials MaxSAT benchmark plus SGAT with hard constraints**, with Inoue's group | P2 | Our C0 shows exactly what is missing; the authors already plan it | Share fcc and cluster-expansion instances; GNT-CSP and Huang codes are public | The A1 instances derive from unlicensed figshare data: ask the depositors first |
+| — | Post-hoc minimal-change MaxSAT repair | P2 | **Dropped**: no gain on average (A1) | — | — |
 
-**Recommendation.**
-- Start with **A**, because it is fast, needs no training, and answers the open question from M0c with the data already on disk.
-  1. Measure whether repairing rule-breaking samples (MaxSAT over decorations at fixed lattice, then CHGNet relaxation) raises the metastable share for DiffCSP, MatterGen and SymmCD.
-  2. If it does, **B** (training-time loss vs sampling-time repair, the OxiGen question) is the paper.
-  3. If it does not, these rules are a weak lever, and **C** (P2 as a solver for large ordering problems) is the better use of Inoue's methods.
-- Collaboration: Inoue is a main co-researcher in Sugiyama's CREST project, JPMJCR22D3 "Machine Learning That Connects to Symbolic Reasoning" (agent-reported, from the project report). All of A-D sit inside that project's theme.
+## 6. Limitations of this work
 
-## 5. Strongest arguments against the whole direction
-
-- **Rules are a weak proxy for stability.** FTCP is 100% composition-valid and 0% stable (agent-reported), and random charge-balanced prototypes match generators on stability (Szymanski & Bartel). M0c answers this only partly: the link is strong where violations are frequent and weak where they are rare.
-- **Exact enforcement may dominate soft losses.** OxiGen's result (agent-reported) is the main threat to direction B.
-- **Small cells make learned solvers unnecessary.** M1: exact solving takes seconds at MP-20 sizes.
-- **Our rules are hand-made and simple.** L1-L3 are geometric proxies, and the SMACT versions differ (91-95% agreement with the dataset's own flags).
-
-## 6. Proposed next step
-
-Run "A1": a repair-and-measure test on existing samples. Pre-registration in `notes/PREREG.md` first. It needs CPU, and perhaps 1-2 `gputest` jobs for CHGNet; no training runs.
+- **Search.** The search on molecular neurosymbolic generation was stopped twice by Anthropic safeguards, so molecules are covered only through the broad and citation-graph searches.
+- **Rule base rates.** M0 uses MP-20, which mixes experimental and computed entries. Base rates should be redone on an experimental subset.
+- **Stability.** A1 stability is measured with MLIPs (MACE, CHGNet), not DFT. M0d uses the depositors' DFT.
+- **A1 scope.** A1 used only minimal-change repair (the public samples carry no per-site probabilities) and repaired only finished crystals.
+- **Data licence.** The figshare record (Kazeev et al.) has an empty licence field, so the generated structures and derived instances stay local.

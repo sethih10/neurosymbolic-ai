@@ -1,0 +1,47 @@
+{
+ "family_oxide": {
+  "n": 167,
+  "median": -0.006034682253911683,
+  "share_better_0.01": 0.47305389221556887
+ },
+ "family_halide": {
+  "n": 22,
+  "median": -0.031739774960722666,
+  "share_better_0.01": 0.5454545454545454
+ },
+ "family_chalcogenide": {
+  "n": 183,
+  "median": 0.008809402610315598,
+  "share_better_0.01": 0.3825136612021858
+ },
+ "family_pnictide": {
+  "n": 120,
+  "median": 0.0002979013359472038,
+  "share_better_0.01": 0.39166666666666666
+ },
+ "family_other/mixed": {
+  "n": 40,
+  "median": 0.04688715211985306,
+  "share_better_0.01": 0.275
+ },
+ "fully_repaired_True": {
+  "n": 260,
+  "median": 0.0011014532472986005,
+  "share_better_0.01": 0.4153846153846154
+ },
+ "fully_repaired_False": {
+  "n": 272,
+  "median": 0.0063192091938431005,
+  "share_better_0.01": 0.40808823529411764
+ },
+ "group_wyckoff-first": {
+  "n": 282,
+  "median": -0.02541916249095344,
+  "share_better_0.01": 0.5460992907801419
+ },
+ "group_diffusion": {
+  "n": 250,
+  "median": 0.022106500927945527,
+  "share_better_0.01": 0.26
+ }
+}

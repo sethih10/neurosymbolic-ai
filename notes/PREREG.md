@@ -341,3 +341,59 @@ Compare with RC2/CP-SAT optima or bounds and with swap annealing.
   - whether the pooled median ΔE_maxsat has the same sign under both potentials.
 - **Prediction.** Sign agreement of at least 70% where |ΔE_MACE| > 0.02, and the same sign for the pooled median.
 - **Rule.** If the pooled median's sign differs between potentials, A1's energy conclusion is reported as potential-dependent (not settled).
+
+**A1 outcome** (2026-12-23; `results/a1/analysis.json`, `fig_a1.png`, `crosscheck_chgnet.json`, `exploratory_breakdown.json`):
+- **Data.** 800 rule-breaking crystals → 532 repairable (MaxSAT changed at least one site). 2,503 MACE relaxations with no errors. The GPU jobs ran as resumable gputest chunks (15 or 8 min).
+
+**Pre-registered decision: "rules are a symptom only".**
+- Pooled median ΔE_maxsat = **+0.004 eV/atom** (95% interval 0.000 to +0.012; Wilcoxon p = 0.84; mean −0.014, heavy left tail).
+- The "lever" rule is not met. The "physics beats logic" rule is not met: Ewald minus maxsat has median 0.000, p = 0.78.
+
+**Secondary.**
+- Maxsat beats random: paired median −0.008 eV/atom, p = 1e-5. Random alone: median **+0.026**, p = 8e-6.
+- Lowest-Ewald re-decoration: median 0.000. In many crystals the original decoration already *is* the Ewald minimum.
+- Per model, median ΔE_maxsat:
+
+  | Model | n | ΔE_maxsat (eV/atom) |
+  |---|---|---|
+  | CrystalFormer | 70 | −0.050 |
+  | DiffCSP++ | 29 | −0.050 |
+  | SymmCD | 212 | −0.015 |
+  | MatterGen | 187 | +0.022 |
+  | DiffCSP | 34 | +0.030 |
+
+- **CHGNet cross-check: passed.** Sign agreement 93% where |ΔE_MACE| > 0.02 (r = 0.92). Pooled median by CHGNet +0.012, the same sign. The conclusion does not depend on the potential.
+
+**Predictions.**
+
+| Prediction | Result | Held? |
+|---|---|---|
+| At least 70% fully repairable | 32.5% | **failed** |
+| Pooled median ≤ −0.010 | +0.004 | **failed** |
+| SymmCD and CrystalFormer between −0.02 and −0.10 | −0.015 and −0.050 | partly |
+| DiffCSP, DiffCSP++, MatterGen near zero | +0.030, −0.050, +0.022 | **failed** |
+| Random ≥ +0.02 | +0.026 | held |
+| Ewald at least as good as maxsat | 0.000 vs +0.004 | held |
+| Ewald better by at least 0.01 for at least half the models | 2 of 5 | **failed** |
+| At least 80% of repaired crystals obey L1-L3 after relaxation | 10-34% (all repairable crystals) | **failed** |
+
+**Exploratory (not pre-registered).**
+- By generator type: Wyckoff-first models (SymmCD, CrystalFormer; n = 282) **−0.025**; diffusion models (DiffCSP, DiffCSP++, MatterGen; n = 250) **+0.022**.
+- By anion family:
+
+  | Family | n | Median ΔE_maxsat | Better by more than 0.01 |
+  |---|---|---|---|
+  | halide | 22 | −0.032 | 55% |
+  | oxide | 167 | −0.006 | 47% |
+  | pnictide | 120 | +0.000 | 39% |
+  | chalcogenide | 183 | +0.009 | 38% |
+  | mixed | 40 | +0.047 | 28% |
+
+- Fully repaired (+0.001) is no better than partly repaired (+0.006).
+
+**Reading.**
+- Re-decorating a generated structure at fixed lattice and positions, by minimal-change rule repair, does not lower its energy in general.
+- It helps where the generator breaks the rules far more often than real crystals (Wyckoff-first models, about 30% violation, about 8x the data rate) and in families where the rules are near-hard (oxides, halides).
+- It harms diffusion models, whose violations are rarer and more often reflect the geometry than the decoration.
+- This fits the theory the research workflow found: inference-time correction helps only where the model's violation rate clearly exceeds the data's (Wang et al. 2023, agent-reported).
+- **Limits.** A1 tested only *minimal-change* repair (no generator probabilities); ROAD-R found confidence-weighted repair better. It also repairs only the final sample, never during sampling, and positions stay fixed while species change. So a negative pooled result does **not** rule out likelihood-weighted or in-the-loop decoding.

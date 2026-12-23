@@ -33,3 +33,6 @@
   - A1 prepare: 800 crystals (DiffCSP 56, DiffCSP++ 50, CrystalFormer 94, SymmCD 300 of 893, MatterGen 300 of 508), 2,503 tasks, 1,114 s on 4 login-node cores. RC2 solved 742; CP-SAT the other 58 after RC2's 60 s limit.
   - Bugs fixed before the full run: numpy indices in clauses; CP-SAT variable count; per-process hash seeds replaced by crc32.
   - GPU jobs: gputest allows one running job and two submitted per user.
+- A1 relaxations: 2,503 done over gputest jobs 4313750, 4313987, 4316059, 4316349, 4319600 and 4319947 (one running job per user; short 8-min jobs were backfilled sooner). 16 processes per GPU was GPU-bound at about 90 steps/s; no MPS on the nodes. Analysis, CHGNet cross-check (chgnet 0.4.2 installed in env/), exploratory breakdown.
+- C0: trained twice (mis-configured, then the authors' settings); added exact 0/1 scoring of LS-SGAT candidates (`c0_sgat.py exact`).
+- Deep-research workflow wf_812bcd13-160: 5 readers, 4 sweeps, critic, 2 follow-ups (resumed after a session restart). 193 + 55 candidate references checked; 172 new verified works appended to refs/REFERENCES.md (395 verified in total). Raw output in refs/deep_research_raw.json.
