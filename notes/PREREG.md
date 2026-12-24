@@ -397,3 +397,63 @@ Compare with RC2/CP-SAT optima or bounds and with swap annealing.
 - It harms diffusion models, whose violations are rarer and more often reflect the geometry than the decoration.
 - This fits the theory the research workflow found: inference-time correction helps only where the model's violation rate clearly exceeds the data's (Wang et al. 2023, agent-reported).
 - **Limits.** A1 tested only *minimal-change* repair (no generator probabilities); ROAD-R found confidence-weighted repair better. It also repairs only the final sample, never during sampling, and positions stay fixed while species change. So a negative pooled result does **not** rule out likelihood-weighted or in-the-loop decoding.
+
+---
+
+# Second round: applications chosen to fit what each method needs (written 2026-12-24, before running)
+
+**Why.** The first round tested both methods on problems that break their own assumptions: MOD-ECL (P1) needs rules that are always true, but our chemistry rules are soft (M0); SGAT (P2) has no hard clauses, but fixed-composition decoration is mostly hard clauses (C0). Here the search is reversed: take materials problems that *do* meet the assumptions, and test whether the methods help there.
+- **G1** (P2): ordering at a fixed *chemical potential* instead of a fixed composition. Binary site variables plus a field term give a weighted MaxSAT with **no hard clauses**. Physical cases: Li/vacancy order at a given voltage, alloy hulls, adsorbate coverage, collinear magnetic order.
+- **Q1** (P1's logic layer): the rules are a *design specification* set by the user (AND/OR/NOT over properties), so they hold by definition.
+- **R1** (P1's rule loss): multi-label property prediction where the rules between labels are exact (definitions and group theory).
+
+Data for Q1/R1: JARVIS-DFT 3D, figshare 10.6084/m9.figshare.6815699 file 38521619 (75,993 materials; licence field empty, so local only). I looked at label coverage and at the base rates of the eight specifications before writing this, but at no model result.
+
+## G1. Is SGAT a usable solver when there are no hard clauses?
+
+**Instances** (3 seeds each; integer weights).
+- *Ordering*: fcc cells with 32, 108, 256 and 500 sites; pair interactions J1 to J3 drawn from a normal distribution with widths 1, 0.5, 0.25; uniform field h in [-3, 3].
+- *Disordered collinear magnet*: simple cubic, L = 4, 6, 8 (64, 216, 512 sites), nearest-neighbour J from a normal distribution, no field. This is the harder family.
+
+**Methods.** LS-SGAT (authors' code and settings, trained without labels on 96 other small instances; every candidate it visits is rounded to 0/1 and scored exactly, which is generous to SGAT), 20 s per instance; simulated annealing with restarts, 1 thread, **at most the same time**; greedy descent from random starts, same time. Reference: the best of CP-SAT (20 s) and a longer annealing run.
+**Warm start.** Greedy descent from one SGAT forward pass vs from a random start (50 starts each).
+**Measure.** Residual energy r = (cost - best known) / (mean random cost - best known): 0 = best known, 1 = random.
+
+**Predictions.**
+- SGAT median r at most 0.05 over all instances (so, unlike C0, it gives usable answers).
+- Annealing reaches r at most SGAT's on at least 90% of instances, and the best known on at least 80%.
+- SGAT warm starts beat random starts after greedy descent on the median.
+
+**Decision rule.**
+- *Competitive*: SGAT ties or beats annealing on at least half of the instances with 200 or more sites.
+- *Works but not needed*: median r at most 0.05, but not competitive.
+- *Does not work*: median r above 0.05.
+
+## Q1. Can t-norm logic rank materials against a multi-property specification?
+
+**Setting.** Eight specifications (`experiments/q_specs.py`), base rates 0.65-21%. One classifier per property (extra trees). A candidate's score is the specification evaluated with a t-norm (AND), its dual (OR) and 1-p (NOT). Known facts (elements, space group) enter as exact 0/1. Split by chemical system, 10 splits, training size 2,000 and 10,000 materials; the rest, with all labels known, is the pool.
+
+**Arms.** (a) crisp filter: count the clauses met at p >= 0.5, ties in random order (current practice); (b) product; (c) Goedel (min); (d) Lukasiewicz; (e) Frank family with its parameter chosen on out-of-fold training predictions (P1's idea of choosing the t-norm from data); (f) a direct classifier trained on "meets the whole specification"; (g) random.
+**Measures.** Average precision (AP) on the pool; hits in the top 100.
+
+**Predictions.**
+- Product beats the crisp filter in mean AP on at least 6 of 8 specifications, at both sizes.
+- Choosing the t-norm hardly matters: Frank vs product differs by less than 5% in median AP. Lukasiewicz is the worst of the t-norms.
+- Product beats the direct classifier at n = 2,000 on at least 5 of 8 specifications.
+
+**Decision rules.**
+- *Useful application*: at n = 2,000, product or Frank has median AP ratio of at least 1.10 to the crisp filter **and** at least 0.95 to the direct classifier, and beats the filter on at least 6 of 8.
+- *P1's t-norm choice adds value*: Frank improves AP over product by at least 5% (median over specifications), Wilcoxon p < 0.05 over the 8 specifications. Otherwise: just use the product.
+
+## R1. Does a rule loss help when the rules are exact?
+
+**Setting.** Predict 19 yes/no labels from composition only: gap (metal; at least 0.3, 1, 2, 3 eV), e_hull (at most 0.02, 0.1, 0.3), |moment| (at least 1, 3), seven crystal systems, non-centrosymmetric, polar. The rules are exact: threshold chains, exactly one crystal system, polar implies non-centrosymmetric, cubic implies not polar, triclinic or monoclinic non-centrosymmetric implies polar. I will first check that 100% of the labels obey them.
+**Arms.** MLP with BCE only; plus the MOD-ECL loss (product, Goedel, Lukasiewicz; lambda 1 or 10); product with lambda 1 also applied to unlabelled materials. Training size 1,000 and 10,000; 5 seeds; split by chemical system.
+**Exact decode.** The most likely label set among all valid ones, by enumeration.
+**Measures.** Share of materials breaking at least one rule at threshold 0.5; macro AP; share with every label right after exact decode.
+
+**Predictions.**
+- BCE alone breaks at least one rule on 10-60% of materials; the best rule loss halves that.
+- Macro AP changes by less than 1 point. Exact decode gives 0 violations for free, so the rule loss adds less than 1 point after decode.
+
+**Decision rule.** *Useful*: macro AP or decoded all-right share improves by at least 1 point over BCE at either size, with the same sign in at least 4 of 5 seeds. *Not needed*: only the violation rate falls.
