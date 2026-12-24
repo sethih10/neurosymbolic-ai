@@ -457,3 +457,56 @@ Data for Q1/R1: JARVIS-DFT 3D, figshare 10.6084/m9.figshare.6815699 file 3852161
 - Macro AP changes by less than 1 point. Exact decode gives 0 violations for free, so the rule loss adds less than 1 point after decode.
 
 **Decision rule.** *Useful*: macro AP or decoded all-right share improves by at least 1 point over BCE at either size, with the same sign in at least 4 of 5 seeds. *Not needed*: only the violation rate falls.
+
+**Round 2 deviations.**
+1. *Q1, harder baselines added after seeing the Q1 results at n = 2,000 (all splits) and 5 of 10 splits at n = 10,000* (2026-12-24). The pre-registered crisp filter (p >= 0.5) is weak for rare properties, and the direct classifier was not given the exact facts. So a large win over them could come from weak baselines. Added, on the same splits:
+   - *value filter* (closer to real practice): a regressor per property, the specification checked on the predicted values, candidates ranked by the number of clauses met, ties broken by the lowest predicted e_hull;
+   - *mean score*: the average of the clause probabilities (the usual weighted-sum reward), times the exact facts;
+   - *direct + facts*: the direct classifier times the exact facts.
+   Rule: the claim "logic helps" stands only if product beats **each** of these in AP on at least 6 of 8 specifications.
+2. *G1, data location.* Instances and the trained model are kept outside OneDrive (`NS_G1_DATA`), because training stalled while OneDrive was syncing the folder. Instances are regenerated from fixed seeds.
+3. *G1, small departures.* CP-SAT had 10 s and 2 threads (planned: 20 s). SGAT was trained on 80 of the 96 instances; the other 16 were its validation set. Annealing had 5 s, SGAT 20 s. Other jobs were running on the laptop during both. The baselines ran under the heavier load, which can only hurt annealing.
+
+**Round 2 outcomes** (2026-12-24, MacBook M2; `results/round2/summary.json`, `results/round2/fig_round2.png`).
+
+**G1: decision "does not work".** Residual energy: 0% = best known, 100% = random.
+
+| | SGAT (20 s) | Annealing (5 s) | Greedy (5 s) |
+|---|---|---|---|
+| Median, 21 instances | 14.8% | 0.0% | 0.0% |
+| Worst | 47% | 0.4% | 17.8% |
+| Reaches the best known answer | 7 of 21 | 17 of 21 | |
+
+- With no hard clauses SGAT's answers are all valid and its own cost equals the exact cost, so C0's failure really was about hard clauses. The answers are still poor.
+- SGAT ties annealing on 3 of 12 instances with 200 or more sites, and never beats it.
+- Predictions: SGAT median at most 5%: **failed** (14.8%). Annealing at least as good on 90%: held (21 of 21). Annealing reaches the best known on 80%: held (17 of 21, 81%). SGAT starts beat random starts: held on the median (8.9% vs 14.5%), but only 10 better, 4 worse, 7 tied.
+- Limits: small training set, CPU only. "Best known" is not proven optimal, because CP-SAT proved none in 10 s. A stronger SGAT run would still have to beat an annealer that usually needs well under a second.
+
+**Q1: decision "useful application"; "P1's t-norm choice adds value": no.** Mean over 10 splits, then median over the 8 specifications.
+
+| Product score compared with | AP ratio, n = 2,000 | Specs won | Top-100 ratio |
+|---|---|---|---|
+| Crisp filter (pre-registered) | 2.18 | 8 of 8 | 1.46 |
+| Direct classifier (pre-registered) | 1.34 | 8 of 8 | 1.18 |
+| Filter on predicted values (deviation 1) | 3.26 | 8 of 8 | 2.61 |
+| Average of the scores (deviation 1) | 1.19 | 8 of 8 | **1.03** (6 of 8, p = 0.08) |
+| Direct classifier + exact facts (deviation 1) | 1.25 | 8 of 8 | 1.18 |
+
+- With more training data (n = 10,000; 5 splits for the harder baselines) the lead shrinks: AP ratio 1.16 to the average and 1.11 to the direct classifier with facts (7 of 8). In the top 100 it equals the average (1.01, 5 of 8).
+- Choosing the t-norm from data (Frank) does not help: AP ratio 0.99 to the product, p = 0.31. Goedel 0.93, Lukasiewicz 0.57.
+- Predictions: all three **held**.
+- The deviation-1 rule is met (at least 6 of 8 against each harder baseline).
+- **Reading.** What helps is a graded AND/OR/NOT score instead of cut-offs. The product is ordinary probability under independence, so P1's own ingredient (t-norm selection) is not needed. Against a plain average, the gain in the top 100 is small overall, and sits mostly in two specifications: hard transparent (38 vs 23) and the OR specification (23 vs 12).
+
+**R1: decision "not needed".** All 71,320 materials obey the 33 exact rules.
+
+| | Breaks a rule | Macro AP | All 19 labels right | ... after exact decode |
+|---|---|---|---|---|
+| No rule loss, n = 1,000 | 80% | 0.455 | 3.3% | 8.1% |
+| No rule loss, n = 10,000 | 71% | 0.596 | 9.0% | 14.4% |
+| Best AP: Lukasiewicz, weight 10, n = 1,000 | 72% | 0.462 | 4.6% | 8.3% |
+| Fewest violations: Goedel, weight 10, n = 10,000 | 1.6% | 0.551 | 3.3% | 3.4% |
+
+- No arm gains 1 point in macro AP or in decoded accuracy. The best is +0.67 AP points (5 of 5 seeds). Strong product and Goedel losses cut violations but lose 2 to 15 AP points.
+- Predictions: violations of 10-60% without rules: **failed** (71-80%). Best rule loss halves them: held at n = 10,000 only. Macro AP changes by less than 1 point: **failed** for strong losses, which do harm. Decode makes the rule loss unnecessary: held.
+- **Open**: part of the decoding gain is trivial, since a threshold of 0.5 often picks no crystal system at all. A "pick the likeliest crystal system" baseline was not run.

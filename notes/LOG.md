@@ -36,3 +36,11 @@
 - A1 relaxations: 2,503 done over gputest jobs 4313750, 4313987, 4316059, 4316349, 4319600 and 4319947 (one running job per user; short 8-min jobs were backfilled sooner). 16 processes per GPU was GPU-bound at about 90 steps/s; no MPS on the nodes. Analysis, CHGNet cross-check (chgnet 0.4.2 installed in env/), exploratory breakdown.
 - C0: trained twice (mis-configured, then the authors' settings); added exact 0/1 scoring of LS-SGAT candidates (`c0_sgat.py exact`).
 - Deep-research workflow wf_812bcd13-160: 5 readers, 4 sweeps, critic, 2 follow-ups (resumed after a session restart). 193 + 55 candidate references checked; 172 new verified works appended to refs/REFERENCES.md (395 verified in total). Raw output in refs/deep_research_raw.json.
+
+## 2026-12-24
+
+- The user asked to continue and look for potential applications. Work moved to the user's MacBook (M2, 8 cores, 16 GB); environment in `~/.venvs/neurosymbolic-ai`.
+- Round 2 pre-registered and committed (0f4a353) before any run: G1, Q1, R1. Deviations are listed in `notes/PREREG.md`.
+- Data: JARVIS-DFT 3D (figshare file 38521619, 41 MB). SGAT-MS at commit c1efa16, CPU, 300 epochs on 80 instances.
+- Runs: Q1 with 10 splits at n = 2,000 and 10,000; harder baselines with 10 splits at n = 2,000 and 5 at n = 10,000; R1 with 5 seeds at each size; G1 on 21 instances.
+- Prior art: about 10 web searches; 6 references verified (`refs/round2_verification.json`). arXiv keyword searches were rate-limited (HTTP 429) and not completed.

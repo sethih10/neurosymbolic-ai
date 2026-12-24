@@ -1,0 +1,1 @@
+{"name": "cub6_0", "N": 216, "random": 51771.23, "sa": {"cost": 14628, "time_to_best_s": 2.417026996612549, "runs": 406, "budget_s": 5.0}, "sa_long": {"cost": 14608, "time_to_best_s": 11.347957134246826, "runs": 219, "budget_s": 15.0}, "greedy": {"cost": 15696, "median": 20516.0, "runs": 60481}, "cpsat": {"cost": 16196, "bound": 0.0, "status": "FEASIBLE"}}

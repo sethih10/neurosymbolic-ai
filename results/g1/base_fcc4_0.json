@@ -1,0 +1,1 @@
+{"name": "fcc4_0", "N": 256, "random": 371683.24, "sa": {"cost": 277504, "time_to_best_s": 0.03589606285095215, "runs": 110, "budget_s": 5.0}, "sa_long": {"cost": 277504, "time_to_best_s": 0.16916823387145996, "runs": 71, "budget_s": 15.0}, "greedy": {"cost": 277504, "median": 302764.0, "runs": 14080}, "cpsat": {"cost": 321964, "bound": 0.0, "status": "FEASIBLE"}}

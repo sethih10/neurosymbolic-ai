@@ -1,0 +1,1 @@
+{"file": "fcc4_1.wcnf", "fuzzy_cost": 129024, "hard_viol": 0, "soft_cost": 129024, "n_candidates": 107, "seconds": 20.56827998161316, "name": "fcc4_1", "N": 256, "forward_median": 129024.0, "warm_median": 129024.0, "rand_greedy_median": 129024.0}

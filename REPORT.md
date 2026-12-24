@@ -1,5 +1,7 @@
 # Can MOD-ECL and SGAT help materials generation? Report v2, 2026-12-23
 
+> **Round 2 (2026-12-24)** looked for applications that fit the methods: see `notes/APPLICATIONS.md`. Best lead: design specifications written as logic. SGAT without hard clauses, and rule losses with exact rules, were also tested and did not help.
+
 **Labels.**
 - **measured**: our analysis;
 - **checked**: read in the source, or verified in an API record;

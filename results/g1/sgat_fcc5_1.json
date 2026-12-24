@@ -1,0 +1,1 @@
+{"file": "fcc5_1.wcnf", "fuzzy_cost": 261822, "hard_viol": 0, "soft_cost": 261822, "n_candidates": 61, "seconds": 20.8932626247406, "name": "fcc5_1", "N": 500, "forward_median": 311262.0, "warm_median": 233806.0, "rand_greedy_median": 234065.0}

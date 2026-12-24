@@ -1,0 +1,1235 @@
+{
+ "Q1": {
+  "2000": {
+   "splits": 10,
+   "base": {
+    "S1 solar absorber": 0.033647627388560676,
+    "S2 hard transparent": 0.011241761615586474,
+    "S3 magnetic semiconductor": 0.022536577761543195,
+    "S4 stiff metal": 0.012117085118845175,
+    "S5 transparent, high index": 0.026482263581824046,
+    "S6 magnetic, polarisable": 0.006439595916350646,
+    "S7 stiff non-metal (OR)": 0.016364627014905216,
+    "S8 topological, not magnetic": 0.20701542332279135
+   },
+   "train_pos": {
+    "S1 solar absorber": 71.3,
+    "S2 hard transparent": 6.3,
+    "S3 magnetic semiconductor": 46.0,
+    "S4 stiff metal": 7.0,
+    "S5 transparent, high index": 36.0,
+    "S6 magnetic, polarisable": 15.1,
+    "S7 stiff non-metal (OR)": 7.5,
+    "S8 topological, not magnetic": 62.9
+   },
+   "ap": {
+    "S1 solar absorber": {
+     "product": 0.16922469851891417,
+     "godel": 0.15070581939666766,
+     "luk": 0.12066816663437621,
+     "frank": 0.16866026802842038,
+     "crisp": 0.07099509024494528,
+     "direct": 0.12429844934479273,
+     "random": 0.03402253277243149
+    },
+    "S2 hard transparent": {
+     "product": 0.22107458193471943,
+     "godel": 0.2061044851716924,
+     "luk": 0.0449145716629755,
+     "frank": 0.21537645962547844,
+     "crisp": 0.051028234665923364,
+     "direct": 0.15971363069310432,
+     "random": 0.011662775973436202
+    },
+    "S3 magnetic semiconductor": {
+     "product": 0.19196630197534947,
+     "godel": 0.17967900131108241,
+     "luk": 0.11014544117298926,
+     "frank": 0.1887395290601292,
+     "crisp": 0.11869019532836526,
+     "direct": 0.14048915961403666,
+     "random": 0.022988370812625288
+    },
+    "S4 stiff metal": {
+     "product": 0.24044162005492103,
+     "godel": 0.18594943532115532,
+     "luk": 0.03457164747563431,
+     "frank": 0.23684271488862652,
+     "crisp": 0.12175543632371633,
+     "direct": 0.18331371600957083,
+     "random": 0.01264230498185633
+    },
+    "S5 transparent, high index": {
+     "product": 0.15512049153686056,
+     "godel": 0.0985596598569366,
+     "luk": 0.10083829681126619,
+     "frank": 0.1659263856683703,
+     "crisp": 0.05373049773245712,
+     "direct": 0.14105955980516635,
+     "random": 0.026870953197671566
+    },
+    "S6 magnetic, polarisable": {
+     "product": 0.20537817441986608,
+     "godel": 0.18948744975777662,
+     "luk": 0.11563345092073285,
+     "frank": 0.1972729997249289,
+     "crisp": 0.1175253764869422,
+     "direct": 0.04790490736780356,
+     "random": 0.0067689654961388445
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 0.11706182841054787,
+     "godel": 0.12795382834070057,
+     "luk": 0.029080849735445207,
+     "frank": 0.11765113075122473,
+     "crisp": 0.02669065953622805,
+     "direct": 0.11300183502212505,
+     "random": 0.01675946274949781
+    },
+    "S8 topological, not magnetic": {
+     "product": 0.4836083108114166,
+     "godel": 0.4672638031743155,
+     "luk": 0.45981975391306235,
+     "frank": 0.47785835816674493,
+     "crisp": 0.3964835011370501,
+     "direct": 0.38679460497041995,
+     "random": 0.20629510829622952
+    }
+   },
+   "hits100": {
+    "S1 solar absorber": {
+     "product": 56.2,
+     "godel": 53.8,
+     "luk": 55.3,
+     "frank": 55.5,
+     "crisp": 46.7,
+     "direct": 49.7,
+     "random": 3.1
+    },
+    "S2 hard transparent": {
+     "product": 38.1,
+     "godel": 34.8,
+     "luk": 11.0,
+     "frank": 37.1,
+     "crisp": 13.7,
+     "direct": 30.4,
+     "random": 1.3
+    },
+    "S3 magnetic semiconductor": {
+     "product": 37.0,
+     "godel": 38.6,
+     "luk": 37.3,
+     "frank": 37.0,
+     "crisp": 24.3,
+     "direct": 29.1,
+     "random": 2.6
+    },
+    "S4 stiff metal": {
+     "product": 38.5,
+     "godel": 34.6,
+     "luk": 9.8,
+     "frank": 40.3,
+     "crisp": 28.7,
+     "direct": 32.7,
+     "random": 1.0
+    },
+    "S5 transparent, high index": {
+     "product": 48.2,
+     "godel": 35.5,
+     "luk": 49.3,
+     "frank": 49.4,
+     "crisp": 21.1,
+     "direct": 40.6,
+     "random": 2.1
+    },
+    "S6 magnetic, polarisable": {
+     "product": 33.3,
+     "godel": 34.5,
+     "luk": 31.9,
+     "frank": 33.5,
+     "crisp": 24.0,
+     "direct": 13.1,
+     "random": 0.7
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 23.1,
+     "godel": 23.3,
+     "luk": 10.9,
+     "frank": 23.6,
+     "crisp": 6.7,
+     "direct": 27.0,
+     "random": 1.6
+    },
+    "S8 topological, not magnetic": {
+     "product": 68.1,
+     "godel": 66.1,
+     "luk": 67.7,
+     "frank": 67.1,
+     "crisp": 49.7,
+     "direct": 63.5,
+     "random": 18.8
+    }
+   },
+   "median_ap": {
+    "product": 0.19867223819760776,
+    "godel": 0.18281421831611888,
+    "luk": 0.10549186899212773,
+    "frank": 0.19300626439252905,
+    "crisp": 0.09426023336594375,
+    "direct": 0.1407743597096015,
+    "random": 0.019873916781061547
+   },
+   "product_vs_crisp": {
+    "median_ratio": 2.179201473486202,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "product_vs_direct": {
+    "median_ratio": 1.3365393144275592,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "frank_vs_product": {
+    "median_ratio": 0.9865712072541117,
+    "wins": 2,
+    "p": 0.3125
+   },
+   "frank_vs_crisp": {
+    "median_ratio": 2.160447097892507,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "frank_vs_direct": {
+    "median_ratio": 1.3177265509005833,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "godel_vs_product": {
+    "median_ratio": 0.9274559308903119,
+    "wins": 1,
+    "p": 0.015625
+   },
+   "luk_vs_product": {
+    "median_ratio": 0.5684009223625025,
+    "wins": 0,
+    "p": 0.0078125
+   }
+  },
+  "10000": {
+   "splits": 10,
+   "base": {
+    "S1 solar absorber": 0.03371974785581636,
+    "S2 hard transparent": 0.01132209179512859,
+    "S3 magnetic semiconductor": 0.02236048387896536,
+    "S4 stiff metal": 0.012049962505573482,
+    "S5 transparent, high index": 0.026504130705992786,
+    "S6 magnetic, polarisable": 0.006439520162929634,
+    "S7 stiff non-metal (OR)": 0.016389832276175978,
+    "S8 topological, not magnetic": 0.20631939807566346
+   },
+   "train_pos": {
+    "S1 solar absorber": 334.8,
+    "S2 hard transparent": 32.7,
+    "S3 magnetic semiconductor": 225.2,
+    "S4 stiff metal": 38.6,
+    "S5 transparent, high index": 180.5,
+    "S6 magnetic, polarisable": 63.2,
+    "S7 stiff non-metal (OR)": 47.8,
+    "S8 topological, not magnetic": 305.3
+   },
+   "ap": {
+    "S1 solar absorber": {
+     "product": 0.24747689186764094,
+     "godel": 0.22841306289529575,
+     "luk": 0.1870922541552873,
+     "frank": 0.24472804751764232,
+     "crisp": 0.09507064339971735,
+     "direct": 0.20353341402333802,
+     "random": 0.03399758918624696
+    },
+    "S2 hard transparent": {
+     "product": 0.4055016133378498,
+     "godel": 0.4097617782356333,
+     "luk": 0.11327483559578502,
+     "frank": 0.40972367468743,
+     "crisp": 0.1309396518227701,
+     "direct": 0.33197331254797346,
+     "random": 0.011173539575911084
+    },
+    "S3 magnetic semiconductor": {
+     "product": 0.24443499429569462,
+     "godel": 0.22171372681826568,
+     "luk": 0.165681366398721,
+     "frank": 0.23909971523025347,
+     "crisp": 0.14508534630946718,
+     "direct": 0.2175938929400237,
+     "random": 0.02273094518386064
+    },
+    "S4 stiff metal": {
+     "product": 0.4033393160002342,
+     "godel": 0.3491482661118631,
+     "luk": 0.12398241658423026,
+     "frank": 0.39450737307626793,
+     "crisp": 0.23881274144009082,
+     "direct": 0.35372333211523144,
+     "random": 0.01209802423013158
+    },
+    "S5 transparent, high index": {
+     "product": 0.2693247297318043,
+     "godel": 0.187324296901583,
+     "luk": 0.19663481612051303,
+     "frank": 0.27903269515360324,
+     "crisp": 0.09124732247092579,
+     "direct": 0.27664962354191014,
+     "random": 0.027020687373641838
+    },
+    "S6 magnetic, polarisable": {
+     "product": 0.26605032505903126,
+     "godel": 0.24107428284425483,
+     "luk": 0.18370477937169727,
+     "frank": 0.2587081022770336,
+     "crisp": 0.15226629658605279,
+     "direct": 0.10296036942137801,
+     "random": 0.0065091431738538335
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 0.20333029363880278,
+     "godel": 0.22610010408269438,
+     "luk": 0.05791005404439633,
+     "frank": 0.2269893634550711,
+     "crisp": 0.03467684652952936,
+     "direct": 0.19059148247784147,
+     "random": 0.016401485441954078
+    },
+    "S8 topological, not magnetic": {
+     "product": 0.5614353314815971,
+     "godel": 0.5505314479620702,
+     "luk": 0.5385213070150463,
+     "frank": 0.5597142989448547,
+     "crisp": 0.4548970754256295,
+     "direct": 0.49364417143040146,
+     "random": 0.20764242296535002
+    }
+   },
+   "hits100": {
+    "S1 solar absorber": {
+     "product": 74.8,
+     "godel": 71.8,
+     "luk": 74.6,
+     "frank": 74.7,
+     "crisp": 58.0,
+     "direct": 68.3,
+     "random": 3.2
+    },
+    "S2 hard transparent": {
+     "product": 58.8,
+     "godel": 59.2,
+     "luk": 27.0,
+     "frank": 59.1,
+     "crisp": 31.1,
+     "direct": 51.6,
+     "random": 0.8
+    },
+    "S3 magnetic semiconductor": {
+     "product": 43.0,
+     "godel": 43.0,
+     "luk": 42.9,
+     "frank": 42.8,
+     "crisp": 28.5,
+     "direct": 41.8,
+     "random": 2.1
+    },
+    "S4 stiff metal": {
+     "product": 59.9,
+     "godel": 54.8,
+     "luk": 36.0,
+     "frank": 58.6,
+     "crisp": 46.2,
+     "direct": 54.3,
+     "random": 1.2
+    },
+    "S5 transparent, high index": {
+     "product": 74.1,
+     "godel": 66.7,
+     "luk": 74.5,
+     "frank": 74.3,
+     "crisp": 36.9,
+     "direct": 68.3,
+     "random": 3.6
+    },
+    "S6 magnetic, polarisable": {
+     "product": 42.9,
+     "godel": 42.6,
+     "luk": 42.5,
+     "frank": 42.8,
+     "crisp": 29.7,
+     "direct": 26.0,
+     "random": 0.3
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 34.6,
+     "godel": 37.7,
+     "luk": 24.0,
+     "frank": 38.5,
+     "crisp": 10.6,
+     "direct": 34.2,
+     "random": 1.3
+    },
+    "S8 topological, not magnetic": {
+     "product": 77.9,
+     "godel": 77.5,
+     "luk": 77.6,
+     "frank": 78.2,
+     "crisp": 54.9,
+     "direct": 74.7,
+     "random": 21.4
+    }
+   },
+   "median_ap": {
+    "product": 0.2676875273954178,
+    "godel": 0.2347436728697753,
+    "luk": 0.17469307288520913,
+    "frank": 0.2688703987153184,
+    "crisp": 0.13801249906611862,
+    "direct": 0.24712175824096694,
+    "random": 0.019566215312907358
+   },
+   "product_vs_crisp": {
+    "median_ratio": 2.1751770883972643,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "product_vs_direct": {
+    "median_ratio": 1.138797879451638,
+    "wins": 7,
+    "p": 0.015625
+   },
+   "frank_vs_product": {
+    "median_ratio": 0.9929135528366899,
+    "wins": 3,
+    "p": 1.0
+   },
+   "frank_vs_crisp": {
+    "median_ratio": 2.136610427468081,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "frank_vs_direct": {
+    "median_ratio": 1.1624074429262468,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "godel_vs_product": {
+    "median_ratio": 0.9150065014378421,
+    "wins": 2,
+    "p": 0.109375
+   },
+   "luk_vs_product": {
+    "median_ratio": 0.6841512242285903,
+    "wins": 0,
+    "p": 0.0078125
+   }
+  }
+ },
+ "Q1_controls": {
+  "2000": {
+   "splits": 10,
+   "ap": {
+    "S1 solar absorber": {
+     "product": 0.1692271501352026,
+     "value_filter": 0.07048213846385251,
+     "mean": 0.13973990461133678,
+     "direct_facts": 0.1422951040607549
+    },
+    "S2 hard transparent": {
+     "product": 0.2210726800820093,
+     "value_filter": 0.034502420479281135,
+     "mean": 0.11192199875001971,
+     "direct_facts": 0.1597141847789965
+    },
+    "S3 magnetic semiconductor": {
+     "product": 0.19196716558817487,
+     "value_filter": 0.10486029795328193,
+     "mean": 0.1740759970562149,
+     "direct_facts": 0.1404886749852739
+    },
+    "S4 stiff metal": {
+     "product": 0.24055608388604433,
+     "value_filter": 0.03797665480379293,
+     "mean": 0.20662115151470126,
+     "direct_facts": 0.18338794856770332
+    },
+    "S5 transparent, high index": {
+     "product": 0.1551196543181357,
+     "value_filter": 0.03766836064743671,
+     "mean": 0.11492521622712246,
+     "direct_facts": 0.14106751129279632
+    },
+    "S6 magnetic, polarisable": {
+     "product": 0.20538539721639304,
+     "value_filter": 0.1064131135347062,
+     "mean": 0.1907485816213948,
+     "direct_facts": 0.09481436387089864
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 0.1170610560164997,
+     "value_filter": 0.018964823588681883,
+     "mean": 0.04758999900551308,
+     "direct_facts": 0.11287087251206263
+    },
+    "S8 topological, not magnetic": {
+     "product": 0.4836088588754645,
+     "value_filter": 0.3698389775427495,
+     "mean": 0.4804182732954117,
+     "direct_facts": 0.4505044829037043
+    }
+   },
+   "hits100": {
+    "S1 solar absorber": {
+     "product": 56.2,
+     "value_filter": 22.9,
+     "mean": 55.3,
+     "direct_facts": 52.4
+    },
+    "S2 hard transparent": {
+     "product": 38.1,
+     "value_filter": 7.6,
+     "mean": 23.3,
+     "direct_facts": 30.4
+    },
+    "S3 magnetic semiconductor": {
+     "product": 37.0,
+     "value_filter": 15.7,
+     "mean": 37.3,
+     "direct_facts": 29.1
+    },
+    "S4 stiff metal": {
+     "product": 38.5,
+     "value_filter": 13.9,
+     "mean": 33.9,
+     "direct_facts": 32.7
+    },
+    "S5 transparent, high index": {
+     "product": 48.2,
+     "value_filter": 11.7,
+     "mean": 49.3,
+     "direct_facts": 40.6
+    },
+    "S6 magnetic, polarisable": {
+     "product": 33.3,
+     "value_filter": 14.2,
+     "mean": 32.0,
+     "direct_facts": 19.0
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 23.1,
+     "value_filter": 2.9,
+     "mean": 12.0,
+     "direct_facts": 27.0
+    },
+    "S8 topological, not magnetic": {
+     "product": 68.1,
+     "value_filter": 48.8,
+     "mean": 67.7,
+     "direct_facts": 66.3
+    }
+   },
+   "ap_product_vs_value_filter": {
+    "median_ratio": 3.259514561602969,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "ap_product_vs_mean": {
+    "median_ratio": 1.1876263339600646,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "ap_product_vs_direct_facts": {
+    "median_ratio": 1.2505011424457408,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "hits_product_vs_value_filter": {
+    "median_ratio": 2.6119663221387954,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "hits_product_vs_mean": {
+    "median_ratio": 1.0284499321880651,
+    "wins": 6,
+    "p": 0.078125
+   },
+   "hits_product_vs_direct_facts": {
+    "median_ratio": 1.1822810744038204,
+    "wins": 7,
+    "p": 0.0390625
+   }
+  },
+  "10000": {
+   "splits": 5,
+   "ap": {
+    "S1 solar absorber": {
+     "product": 0.244313399298343,
+     "value_filter": 0.10379752394840873,
+     "mean": 0.19680868579479444,
+     "direct_facts": 0.21824189821894616
+    },
+    "S2 hard transparent": {
+     "product": 0.3991270795024457,
+     "value_filter": 0.09057474034440446,
+     "mean": 0.17681244936179538,
+     "direct_facts": 0.3181075655465343
+    },
+    "S3 magnetic semiconductor": {
+     "product": 0.24611602751747363,
+     "value_filter": 0.12795382248558154,
+     "mean": 0.2267456821236462,
+     "direct_facts": 0.22388403028495224
+    },
+    "S4 stiff metal": {
+     "product": 0.4083169235382572,
+     "value_filter": 0.1374865791049434,
+     "mean": 0.37763020252517593,
+     "direct_facts": 0.35726047038247055
+    },
+    "S5 transparent, high index": {
+     "product": 0.269594781860813,
+     "value_filter": 0.04407805111220464,
+     "mean": 0.19873247354771914,
+     "direct_facts": 0.2789537902234276
+    },
+    "S6 magnetic, polarisable": {
+     "product": 0.2605485814317964,
+     "value_filter": 0.13007576686768593,
+     "mean": 0.2483035883032086,
+     "direct_facts": 0.16628380021974792
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 0.19580907120372573,
+     "value_filter": 0.02358428746399638,
+     "mean": 0.06943618179829607,
+     "direct_facts": 0.18046406518796304
+    },
+    "S8 topological, not magnetic": {
+     "product": 0.5653522245881092,
+     "value_filter": 0.4241216354762566,
+     "mean": 0.5580236930533813,
+     "direct_facts": 0.5408978302294394
+    }
+   },
+   "hits100": {
+    "S1 solar absorber": {
+     "product": 70.8,
+     "value_filter": 44.4,
+     "mean": 71.0,
+     "direct_facts": 67.0
+    },
+    "S2 hard transparent": {
+     "product": 58.2,
+     "value_filter": 18.6,
+     "mean": 34.8,
+     "direct_facts": 49.2
+    },
+    "S3 magnetic semiconductor": {
+     "product": 43.4,
+     "value_filter": 17.2,
+     "mean": 43.2,
+     "direct_facts": 40.2
+    },
+    "S4 stiff metal": {
+     "product": 60.0,
+     "value_filter": 34.0,
+     "mean": 59.4,
+     "direct_facts": 55.0
+    },
+    "S5 transparent, high index": {
+     "product": 71.8,
+     "value_filter": 21.0,
+     "mean": 72.8,
+     "direct_facts": 69.0
+    },
+    "S6 magnetic, polarisable": {
+     "product": 44.2,
+     "value_filter": 20.4,
+     "mean": 43.2,
+     "direct_facts": 31.6
+    },
+    "S7 stiff non-metal (OR)": {
+     "product": 34.4,
+     "value_filter": 7.0,
+     "mean": 20.4,
+     "direct_facts": 32.6
+    },
+    "S8 topological, not magnetic": {
+     "product": 76.8,
+     "value_filter": 52.4,
+     "mean": 76.8,
+     "direct_facts": 76.8
+    }
+   },
+   "ap_product_vs_value_filter": {
+    "median_ratio": 2.661808642742275,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "ap_product_vs_mean": {
+    "median_ratio": 1.1634013562541896,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "ap_product_vs_direct_facts": {
+    "median_ratio": 1.1093814411870517,
+    "wins": 7,
+    "p": 0.015625
+   },
+   "hits_product_vs_value_filter": {
+    "median_ratio": 2.3449612403100777,
+    "wins": 8,
+    "p": 0.0078125
+   },
+   "hits_product_vs_mean": {
+    "median_ratio": 1.0073653198653199,
+    "wins": 5,
+    "p": 0.234375
+   },
+   "hits_product_vs_direct_facts": {
+    "median_ratio": 1.0681592039800996,
+    "wins": 7,
+    "p": 0.015625
+   }
+  }
+ },
+ "R1": {
+  "1000": {
+   "seeds": 5,
+   "bce": {
+    "violation": 0.8012266666666668,
+    "macro_ap": 0.4553781994020311,
+    "all_right_raw": 0.033253333333333336,
+    "all_right_decoded": 0.08117333333333335,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8218266666666667,
+    "label_acc_decoded": 0.8052898245614036,
+    "d_ap_points": 0.0,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": 0.0,
+    "decoded_up": 0
+   },
+   "product_1": {
+    "violation": 0.8024666666666667,
+    "macro_ap": 0.4497931301005593,
+    "all_right_raw": 0.033960000000000004,
+    "all_right_decoded": 0.07197333333333335,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8207719298245614,
+    "label_acc_decoded": 0.8036547368421052,
+    "d_ap_points": -0.5585069301471757,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -0.9199999999999998,
+    "decoded_up": 0
+   },
+   "product_10": {
+    "violation": 0.7698,
+    "macro_ap": 0.36909614451160827,
+    "all_right_raw": 0.017093333333333332,
+    "all_right_decoded": 0.026053333333333328,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8019368421052631,
+    "label_acc_decoded": 0.7807164912280702,
+    "d_ap_points": -8.628205489042283,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -5.5120000000000005,
+    "decoded_up": 0
+   },
+   "godel_1": {
+    "violation": 0.6581466666666667,
+    "macro_ap": 0.4485738958983344,
+    "all_right_raw": 0.04546666666666667,
+    "all_right_decoded": 0.06967999999999999,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.819019649122807,
+    "label_acc_decoded": 0.8027775438596493,
+    "d_ap_points": -0.6804303503696796,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -1.149333333333333,
+    "decoded_up": 0
+   },
+   "godel_10": {
+    "violation": 0.5850933333333334,
+    "macro_ap": 0.309066020534216,
+    "all_right_raw": 0.0003733333333333333,
+    "all_right_decoded": 0.00038666666666666667,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.6703901754385966,
+    "label_acc_decoded": 0.6790729824561403,
+    "d_ap_points": -14.631217886781513,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -8.078666666666665,
+    "decoded_up": 0
+   },
+   "luk_1": {
+    "violation": 0.76316,
+    "macro_ap": 0.4554019114450599,
+    "all_right_raw": 0.039520000000000007,
+    "all_right_decoded": 0.07933333333333333,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8216105263157896,
+    "label_acc_decoded": 0.8051677192982456,
+    "d_ap_points": 0.00237120430288007,
+    "ap_same_sign_up": 3,
+    "d_decoded_points": -0.184,
+    "decoded_up": 0
+   },
+   "luk_10": {
+    "violation": 0.7177733333333334,
+    "macro_ap": 0.46202872586373,
+    "all_right_raw": 0.04558666666666666,
+    "all_right_decoded": 0.08254666666666667,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8221319298245614,
+    "label_acc_decoded": 0.8062540350877192,
+    "d_ap_points": 0.665052646169888,
+    "ap_same_sign_up": 5,
+    "d_decoded_points": 0.1373333333333332,
+    "decoded_up": 4
+   },
+   "product_1_unlab": {
+    "violation": 0.7492533333333333,
+    "macro_ap": 0.4460240637399691,
+    "all_right_raw": 0.03814666666666667,
+    "all_right_decoded": 0.06342666666666666,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8198000000000001,
+    "label_acc_decoded": 0.8024975438596492,
+    "d_ap_points": -0.9354135662062024,
+    "ap_same_sign_up": 1,
+    "d_decoded_points": -1.7746666666666668,
+    "decoded_up": 0
+   }
+  },
+  "10000": {
+   "seeds": 5,
+   "bce": {
+    "violation": 0.7137066666666666,
+    "macro_ap": 0.5964030017486575,
+    "all_right_raw": 0.08958666666666666,
+    "all_right_decoded": 0.1444,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8514105263157894,
+    "label_acc_decoded": 0.8384771929824562,
+    "d_ap_points": 0.0,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": 0.0,
+    "decoded_up": 0
+   },
+   "product_1": {
+    "violation": 0.7074533333333333,
+    "macro_ap": 0.5936203428088789,
+    "all_right_raw": 0.08460000000000001,
+    "all_right_decoded": 0.13273333333333331,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8510322807017545,
+    "label_acc_decoded": 0.8377501754385965,
+    "d_ap_points": -0.27826589397785595,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -1.1666666666666663,
+    "decoded_up": 0
+   },
+   "product_10": {
+    "violation": 0.09882666666666667,
+    "macro_ap": 0.5759652472647706,
+    "all_right_raw": 0.09878666666666666,
+    "all_right_decoded": 0.10164000000000002,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8303550877192982,
+    "label_acc_decoded": 0.8272933333333332,
+    "d_ap_points": -2.043775448388687,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -4.276,
+    "decoded_up": 0
+   },
+   "godel_1": {
+    "violation": 0.6124666666666666,
+    "macro_ap": 0.5865003054145856,
+    "all_right_raw": 0.09321333333333334,
+    "all_right_decoded": 0.12964,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8487242105263159,
+    "label_acc_decoded": 0.8360112280701755,
+    "d_ap_points": -0.990269633407186,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -1.4760000000000004,
+    "decoded_up": 0
+   },
+   "godel_10": {
+    "violation": 0.01566666666666667,
+    "macro_ap": 0.5513364318043193,
+    "all_right_raw": 0.033453333333333335,
+    "all_right_decoded": 0.034146666666666665,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8018757894736842,
+    "label_acc_decoded": 0.8013066666666667,
+    "d_ap_points": -4.506656994433809,
+    "ap_same_sign_up": 0,
+    "d_decoded_points": -11.025333333333334,
+    "decoded_up": 0
+   },
+   "luk_1": {
+    "violation": 0.6824133333333333,
+    "macro_ap": 0.5971042139982978,
+    "all_right_raw": 0.09308000000000001,
+    "all_right_decoded": 0.1426,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8512610526315789,
+    "label_acc_decoded": 0.8385445614035089,
+    "d_ap_points": 0.07012122496403483,
+    "ap_same_sign_up": 3,
+    "d_decoded_points": -0.18000000000000016,
+    "decoded_up": 0
+   },
+   "luk_10": {
+    "violation": 0.6795333333333333,
+    "macro_ap": 0.6006126707828596,
+    "all_right_raw": 0.09412000000000001,
+    "all_right_decoded": 0.14382666666666669,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8526638596491228,
+    "label_acc_decoded": 0.8396484210526316,
+    "d_ap_points": 0.42096690342020343,
+    "ap_same_sign_up": 4,
+    "d_decoded_points": -0.05733333333333256,
+    "decoded_up": 2
+   },
+   "product_1_unlab": {
+    "violation": 0.6521600000000001,
+    "macro_ap": 0.5923193923578302,
+    "all_right_raw": 0.08895999999999998,
+    "all_right_decoded": 0.12750666666666666,
+    "violation_decoded": 0.0,
+    "label_acc_raw": 0.8502898245614036,
+    "label_acc_decoded": 0.8370891228070176,
+    "d_ap_points": -0.40836093908272364,
+    "ap_same_sign_up": 2,
+    "d_decoded_points": -1.6893333333333336,
+    "decoded_up": 0
+   }
+  }
+ },
+ "G1": {
+  "n": 21,
+  "median_r": {
+   "sgat": 0.1475911470758504,
+   "sa": 0.0,
+   "greedy": 0.0,
+   "cpsat": 0.06707109590784388,
+   "forward": 0.2528305532107946,
+   "warm": 0.08856418957278323,
+   "rand_greedy": 0.1449545591887487
+  },
+  "max_r_sgat": 0.47080439383456485,
+  "median_r_sgat_fcc": 0.0,
+  "median_r_sgat_cub": 0.1790371888092412,
+  "sgat_hits_best": 7,
+  "sa_hits_best": 17,
+  "sa_at_least_as_good": 21,
+  "n_big": 12,
+  "sgat_ties_or_beats_sa_big": 3,
+  "warm_beats_random_start": 10,
+  "rows": [
+   {
+    "name": "cub4_0",
+    "N": 64,
+    "hard_viol": 0,
+    "sgat": 0.1475911470758504,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.0025920867919921875,
+    "warm": 0.14631880960105859,
+    "rand_greedy": 0.17122027160769834,
+    "forward": 0.15504340942820244
+   },
+   {
+    "name": "cub4_1",
+    "N": 64,
+    "hard_viol": 0,
+    "sgat": 0.18210558264137305,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.0024261474609375,
+    "warm": 0.16403537550065878,
+    "rand_greedy": 0.18412313004057904,
+    "forward": 0.22052670267842575
+   },
+   {
+    "name": "cub4_2",
+    "N": 64,
+    "hard_viol": 0,
+    "sgat": 0.12395548261218416,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.002568960189819336,
+    "warm": 0.07332716845609301,
+    "rand_greedy": 0.15218101448088214,
+    "forward": 0.18277512245044988
+   },
+   {
+    "name": "cub6_0",
+    "N": 216,
+    "hard_viol": 0,
+    "sgat": 0.20654824674819705,
+    "sa": 0.0005381663542162508,
+    "greedy": 0.029276249669364044,
+    "cpsat": 0.042730408524770315,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 2.417026996612549,
+    "warm": 0.16583596205173767,
+    "rand_greedy": 0.14901826348247985,
+    "forward": 0.2528305532107946
+   },
+   {
+    "name": "cub6_1",
+    "N": 216,
+    "hard_viol": 0,
+    "sgat": 0.11558174459916497,
+    "sa": 0.0,
+    "greedy": 0.02841805770999877,
+    "cpsat": 0.0734039553892656,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 1.2578108310699463,
+    "warm": 0.10319798624925444,
+    "rand_greedy": 0.1449545591887487,
+    "forward": 0.1716596707324333
+   },
+   {
+    "name": "cub6_2",
+    "N": 216,
+    "hard_viol": 0,
+    "sgat": 0.21874571588836703,
+    "sa": 0.0,
+    "greedy": 0.02577976976262403,
+    "cpsat": 0.06707109590784388,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 1.9997491836547852,
+    "warm": 0.18469129544981602,
+    "rand_greedy": 0.1659572678468922,
+    "forward": 0.25954547862709615
+   },
+   {
+    "name": "cub8_0",
+    "N": 512,
+    "hard_viol": 0,
+    "sgat": 0.2291093303421774,
+    "sa": 0.0024890777441739596,
+    "greedy": 0.08444595869683764,
+    "cpsat": 0.16300033887994242,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.17010784149169922,
+    "warm": 0.17372164164039813,
+    "rand_greedy": 0.16856080154697323,
+    "forward": 0.2919528344886612
+   },
+   {
+    "name": "cub8_1",
+    "N": 512,
+    "hard_viol": 0,
+    "sgat": 0.1722879708628012,
+    "sa": 0.0011276005728680745,
+    "greedy": 0.0809758161390886,
+    "cpsat": 0.16314970788684952,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 2.078165054321289,
+    "warm": 0.13311559679493631,
+    "rand_greedy": 0.15987261872195166,
+    "forward": 0.2148431466492703
+   },
+   {
+    "name": "cub8_2",
+    "N": 512,
+    "hard_viol": 0,
+    "sgat": 0.1790371888092412,
+    "sa": 0.0036458146451682056,
+    "greedy": 0.07997717443134811,
+    "cpsat": 0.20677306984400184,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 3.7231180667877197,
+    "warm": 0.1422906076546186,
+    "rand_greedy": 0.17142251265161138,
+    "forward": 0.2556800580745968
+   },
+   {
+    "name": "fcc2_0",
+    "N": 32,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.0026090145111083984,
+    "warm": 0.0,
+    "rand_greedy": 0.0,
+    "forward": 0.43802718873986823
+   },
+   {
+    "name": "fcc2_1",
+    "N": 32,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.0029549598693847656,
+    "warm": 0.0,
+    "rand_greedy": 0.129287646855877,
+    "forward": 0.5135189119500283
+   },
+   {
+    "name": "fcc2_2",
+    "N": 32,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.0031490325927734375,
+    "warm": 0.006850576090633122,
+    "rand_greedy": 0.006850576090633122,
+    "forward": 0.08092243007060376
+   },
+   {
+    "name": "fcc3_0",
+    "N": 108,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.015152215957641602,
+    "warm": 0.0,
+    "rand_greedy": 0.0,
+    "forward": 0.0
+   },
+   {
+    "name": "fcc3_1",
+    "N": 108,
+    "hard_viol": 0,
+    "sgat": 0.06691031128183168,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.3324496618139176,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.014089822769165039,
+    "warm": 0.12190988652396557,
+    "rand_greedy": 0.1324193595001695,
+    "forward": 0.49876207166234476
+   },
+   {
+    "name": "fcc3_2",
+    "N": 108,
+    "hard_viol": 0,
+    "sgat": 0.3288445671438752,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.4019451680610931,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.013025045394897461,
+    "warm": 0.08856418957278323,
+    "rand_greedy": 0.08856418957278323,
+    "forward": 0.7400895157950286
+   },
+   {
+    "name": "fcc4_0",
+    "N": 256,
+    "hard_viol": 0,
+    "sgat": 0.47080439383456485,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.47207855998837966,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.03589606285095215,
+    "warm": 0.0,
+    "rand_greedy": 0.2833108443007185,
+    "forward": 1.0166147019236937
+   },
+   {
+    "name": "fcc4_1",
+    "N": 256,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.33559962539561755,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.03090691566467285,
+    "warm": 0.0,
+    "rand_greedy": 0.0,
+    "forward": 0.0
+   },
+   {
+    "name": "fcc4_2",
+    "N": 256,
+    "hard_viol": 0,
+    "sgat": 0.36411148385641123,
+    "sa": 0.0,
+    "greedy": 0.178262913971368,
+    "cpsat": 0.510864750186359,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.03694415092468262,
+    "warm": 0.2531955791186343,
+    "rand_greedy": 0.24789534517895093,
+    "forward": 0.5259388100148162
+   },
+   {
+    "name": "fcc5_0",
+    "N": 500,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.07105112075805664,
+    "warm": 0.0,
+    "rand_greedy": 0.0,
+    "forward": 0.0
+   },
+   {
+    "name": "fcc5_1",
+    "N": 500,
+    "hard_viol": 0,
+    "sgat": 0.3595075252232024,
+    "sa": 0.0,
+    "greedy": 0.0328569537019723,
+    "cpsat": 0.7150918320939306,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 3.4891698360443115,
+    "warm": 0.06083120630222386,
+    "rand_greedy": 0.06359238443616637,
+    "forward": 0.8865833821425764
+   },
+   {
+    "name": "fcc5_2",
+    "N": 500,
+    "hard_viol": 0,
+    "sgat": 0.0,
+    "sa": 0.0,
+    "greedy": 0.0,
+    "cpsat": 0.0,
+    "cpsat_status": "FEASIBLE",
+    "sa_time_to_best_s": 0.06523609161376953,
+    "warm": 0.0,
+    "rand_greedy": 0.0,
+    "forward": 0.0
+   }
+  ]
+ }
+}

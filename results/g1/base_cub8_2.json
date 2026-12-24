@@ -1,0 +1,1 @@
+{"name": "cub8_2", "N": 512, "random": 120640.73, "sa": {"cost": 34282, "time_to_best_s": 3.7231180667877197, "runs": 133, "budget_s": 5.0}, "sa_long": {"cost": 33966, "time_to_best_s": 14.815975904464722, "runs": 80, "budget_s": 15.0}, "greedy": {"cost": 40898, "median": 48440.0, "runs": 32276}, "cpsat": {"cost": 51888, "bound": 0.0, "status": "FEASIBLE"}}

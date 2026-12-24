@@ -1,0 +1,1 @@
+{"name": "fcc5_2", "N": 500, "random": 361341.48, "sa": {"cost": 144000, "time_to_best_s": 0.06523609161376953, "runs": 62, "budget_s": 5.0}, "sa_long": {"cost": 144000, "time_to_best_s": 0.3123340606689453, "runs": 48, "budget_s": 15.0}, "greedy": {"cost": 144000, "median": 144000.0, "runs": 16947}, "cpsat": {"cost": 144000, "bound": 0.0, "status": "FEASIBLE"}}

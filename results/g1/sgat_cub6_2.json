@@ -1,0 +1,1 @@
+{"file": "cub6_2.wcnf", "fuzzy_cost": 23252, "hard_viol": 0, "soft_cost": 23252, "n_candidates": 684, "seconds": 20.522312879562378, "name": "cub6_2", "N": 216, "forward_median": 24746.0, "warm_median": 22005.0, "rand_greedy_median": 21319.0}

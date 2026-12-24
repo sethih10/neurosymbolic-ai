@@ -1,0 +1,1 @@
+{"file": "cub8_2.wcnf", "fuzzy_cost": 49484, "hard_viol": 0, "soft_cost": 49484, "n_candidates": 322, "seconds": 20.39543104171753, "name": "cub8_2", "N": 512, "forward_median": 56127.0, "warm_median": 46299.0, "rand_greedy_median": 48824.0}

@@ -1,0 +1,1 @@
+{"name": "cub4_0", "N": 64, "random": 15757.37, "sa": {"cost": 4754, "time_to_best_s": 0.0025920867919921875, "runs": 1677, "budget_s": 5.0}, "sa_long": {"cost": 4754, "time_to_best_s": 0.014515876770019531, "runs": 1054, "budget_s": 15.0}, "greedy": {"cost": 4754, "median": 6624.0, "runs": 144219}, "cpsat": {"cost": 4754, "bound": 0.0, "status": "FEASIBLE"}}

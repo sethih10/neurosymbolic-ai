@@ -1,0 +1,1 @@
+{"file": "cub4_1.wcnf", "fuzzy_cost": 6448, "hard_viol": 0, "soft_cost": 6448, "n_candidates": 2192, "seconds": 20.588701963424683, "name": "cub4_1", "N": 64, "forward_median": 6886.0, "warm_median": 6242.0, "rand_greedy_median": 6471.0}

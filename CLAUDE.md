@@ -41,6 +41,13 @@ Their request, 2026-12-23:
 - Run analysis on the login node (4 threads) or on `gputest`. GPU and login nodes are ARM (aarch64).
 - **Search caveat**: a search agent on *molecular* neurosymbolic chemistry was stopped twice by Anthropic safeguards. Molecules are therefore covered only through the broad prior-art search. Keep agent prompts to inorganic materials and solvers.
 
+## Environment (the user's MacBook, since 2026-12-24)
+
+- `source ~/.venvs/neurosymbolic-ai/bin/activate` (Python 3.11, torch 2.8.0, torch_geometric 2.8.1, pymatgen, ortools, python-sat, numba). It is outside OneDrive on purpose. Do not upgrade torch: newer versions break torch_geometric.
+- The repository is inside OneDrive, and syncing stalled a training run. Keep heavy or temporary data elsewhere (`NS_G1_DATA` for G1).
+- JARVIS table: download figshare file 38521619, then `python experiments/q_table.py <zip> data/jarvis/table.npz` (licence field empty, so local only).
+- No access to Roihu data from here (`data/wyformer_figshare/`, `../info-geom`).
+
 ## Layout
 
 | Path | What |
@@ -50,6 +57,8 @@ Their request, 2026-12-23:
 | `notes/PREREG.md` | M0 and M0b: predictions, decision rules, deviations, outcomes |
 | `notes/IDEAS_DRAFT.md` | six candidate directions, I1-I6 |
 | `notes/LOG.md` | what was run and when |
+| `notes/APPLICATIONS.md` | round 2: which materials problems fit the methods, results, best lead |
+| `experiments/{g1_grand_canonical,q1_specs,q1_controls,r1_exact_rules,round2_report}.py` | round 2 tests and figure; `q_specs.py` holds the specifications |
 | `experiments/m0_rule_audit.py` | rule audit (R0 distances, R1 SMACT charge balance, L1-L3 local ionic rules) on MP-20 or generated sets |
 | `experiments/m0_subsets.py`, `m0_figure.py` | breakdown by anion family; figure |
 | `experiments/m0b_compare.py` | generated vs real violation rates, figure |
@@ -62,7 +71,17 @@ Their request, 2026-12-23:
 
 ## State (update this)
 
-As of 2026-12-23 (end of day). **Read `REPORT.md` (v2) first**; this is its summary. Details and every prediction vs outcome are in `notes/PREREG.md`; commands and job ids are in `notes/LOG.md`.
+**Round 2, 2026-12-24: applications chosen to fit the methods. Read `notes/APPLICATIONS.md` first.** The user asked to look for potential applications. All three tests were pre-registered and ran on the user's MacBook.
+
+| Test | Result |
+|---|---|
+| Q1: design specification (AND/OR/NOT over properties) as a t-norm score, JARVIS-DFT, 8 specifications | **Best lead.** Product score beats every baseline in average precision on 8 of 8 (3.3x a filter on predicted values, 1.19x a plain average). Those are with 2,000 training materials. In the top 100 the gain over the average is only 3% (1% with 10,000). Choosing the t-norm adds nothing |
+| R1: MOD-ECL rule loss with rules that are 100% true (19 labels, 33 clauses) | Not needed: no gain, strong losses do harm. Exact decoding raises "all labels right" from 9.0% to 14.4% |
+| G1: SGAT with no hard clauses (fixed chemical potential, collinear magnets) | Valid answers but poor: 14.8% residual energy vs 0% for annealing. Dropped |
+
+Prior art for the lead: AND for crystals exists (FK-ReMask 2610.24828); AND/OR/NOT exists for images and ligands (LOGDIFF 2602.05549). We found no OR/NOT specifications for crystal generation, after a short search only.
+
+**Round 1**, as of 2026-12-23 (end of day). **Read `REPORT.md` (v2)**; this is its summary. Details and every prediction vs outcome are in `notes/PREREG.md`; commands and job ids are in `notes/LOG.md`.
 
 **Answer to the user's questions.**
 - *Has anyone done it?* No.
@@ -106,7 +125,8 @@ As of 2026-12-23 (end of day). **Read `REPORT.md` (v2) first**; this is its summ
 
 ## Next steps
 
-1. **Waiting for the user** to choose from `REPORT.md` section 5.
+0. **Proposed, waiting for the user** (round 2): steer a released crystal generator with a logical design specification; compare product logic, weighted average and AND only; include one OR and one NOT specification. Needs a GPU. Before that, do a fuller prior-art check on OR/NOT specifications for crystals. Plan and stopping rule: `notes/APPLICATIONS.md`.
+1. **Waiting for the user** to choose from `REPORT.md` section 5 (round 1).
    - Rank 1: rate-matched, family-conditioned rule terms during generation (needs GPU training; ask first).
    - Rank 2: exact rule-aware decoding with generator log-probabilities (training-free).
 2. Open checks:

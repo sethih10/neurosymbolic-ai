@@ -1,0 +1,78 @@
+{
+ "n": 1000,
+ "seed": 1,
+ "arms": {
+  "bce": {
+   "violation": 0.7757333333333334,
+   "macro_ap": 0.45914281990152084,
+   "all_right_raw": 0.0384,
+   "all_right_decoded": 0.07666666666666666,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.8217052631578947,
+   "label_acc_decoded": 0.8045438596491228
+  },
+  "product_1": {
+   "violation": 0.7928,
+   "macro_ap": 0.45614006240419785,
+   "all_right_raw": 0.035,
+   "all_right_decoded": 0.067,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.8202105263157895,
+   "label_acc_decoded": 0.802498245614035
+  },
+  "product_10": {
+   "violation": 0.7766666666666666,
+   "macro_ap": 0.3743331032691525,
+   "all_right_raw": 0.03553333333333333,
+   "all_right_decoded": 0.043866666666666665,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.8002385964912281,
+   "label_acc_decoded": 0.7774105263157894
+  },
+  "godel_1": {
+   "violation": 0.6610666666666667,
+   "macro_ap": 0.45352019684280426,
+   "all_right_raw": 0.04393333333333333,
+   "all_right_decoded": 0.058133333333333335,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.8174877192982456,
+   "label_acc_decoded": 0.8002912280701754
+  },
+  "godel_10": {
+   "violation": 0.5624666666666667,
+   "macro_ap": 0.3283074353108489,
+   "all_right_raw": 0.0,
+   "all_right_decoded": 0.0,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.661978947368421,
+   "label_acc_decoded": 0.6721052631578948
+  },
+  "luk_1": {
+   "violation": 0.7384,
+   "macro_ap": 0.4590019536489861,
+   "all_right_raw": 0.043866666666666665,
+   "all_right_decoded": 0.07453333333333333,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.821178947368421,
+   "label_acc_decoded": 0.8040771929824562
+  },
+  "luk_10": {
+   "violation": 0.6908,
+   "macro_ap": 0.46371934526232717,
+   "all_right_raw": 0.04686666666666667,
+   "all_right_decoded": 0.07506666666666667,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.8203719298245614,
+   "label_acc_decoded": 0.803880701754386
+  },
+  "product_1_unlab": {
+   "violation": 0.7280666666666666,
+   "macro_ap": 0.4522642686925208,
+   "all_right_raw": 0.039266666666666665,
+   "all_right_decoded": 0.055266666666666665,
+   "violation_decoded": 0.0,
+   "label_acc_raw": 0.8179578947368421,
+   "label_acc_decoded": 0.7999894736842105
+  }
+ }
+}

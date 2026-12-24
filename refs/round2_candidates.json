@@ -1,0 +1,50 @@
+[
+ {
+  "key": "logdiff",
+  "title": "Logical Guidance for the Exact Composition of Diffusion Models",
+  "first_author": "Francesco Alesiani",
+  "year": 2026,
+  "identifier": "arXiv:2602.05549",
+  "what_it_does": "AND/OR/NOT guidance for diffusion models; images and ligand design, no crystals (agent-reported). Its AND and OR rules equal the product t-norm and its dual."
+ },
+ {
+  "key": "adaptive_constraint",
+  "title": "Finetuning-Free Diffusion Model with Adaptive Constraint Guidance for Inorganic Crystal Structure Generation",
+  "first_author": "Auguste de Lambilly",
+  "year": 2026,
+  "identifier": "arXiv:2604.13354",
+  "what_it_does": "Differentiable geometric constraints during sampling from a pretrained crystal diffusion model."
+ },
+ {
+  "key": "fkremask",
+  "title": "Multi-property Feynman-Kac Steering of Crystal Diffusion Models",
+  "first_author": "Oded Mousai",
+  "year": 2026,
+  "identifier": "arXiv:2610.24828",
+  "what_it_does": "Gradient-free steering of a pretrained crystal diffusion model (composition and structure) towards several properties at once."
+ },
+ {
+  "key": "composable",
+  "title": "Composable Crystals: Controllable Materials Discovery via Concept Learning",
+  "first_author": "Nian Liu",
+  "year": 2026,
+  "identifier": "arXiv:2605.14769",
+  "what_it_does": "Recombines learned codebook concepts; no user requirements, no OR/NOT (agent-reported, part of the text only)."
+ },
+ {
+  "key": "bax",
+  "title": "Targeted materials discovery using Bayesian algorithm execution",
+  "first_author": "Sathya R. Chitturi",
+  "year": 2023,
+  "identifier": "arXiv:2312.16078",
+  "what_it_does": "User goals written as filtering algorithms, turned into data-acquisition strategies."
+ },
+ {
+  "key": "huang2016",
+  "title": "Finding and proving the exact ground state of a generalized Ising model by convex optimization and MAX-SAT",
+  "first_author": "Wenxuan Huang",
+  "year": 2016,
+  "identifier": "arXiv:1606.07429",
+  "what_it_does": "MAX-SAT for cluster-expansion ground states, with provable bounds."
+ }
+]

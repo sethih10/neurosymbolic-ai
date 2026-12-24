@@ -1,0 +1,1 @@
+{"name": "fcc3_1", "N": 108, "random": 69492.54, "sa": {"cost": 46656, "time_to_best_s": 0.014089822769165039, "runs": 230, "budget_s": 5.0}, "sa_long": {"cost": 46656, "time_to_best_s": 0.06917810440063477, "runs": 147, "budget_s": 15.0}, "greedy": {"cost": 46656, "median": 49680.0, "runs": 30872}, "cpsat": {"cost": 54248, "bound": 0.0, "status": "FEASIBLE"}}
